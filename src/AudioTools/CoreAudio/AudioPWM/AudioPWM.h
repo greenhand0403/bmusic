@@ -1,101 +1,112 @@
 #pragma once
-#include "AudioToolsConfig.h"
+#include "src/AudioToolsConfig.h"
 #if defined(USE_PWM)
 
-#include "AudioTools/CoreAudio/AudioPWM/PWMAudioESP32.h"
-#include "AudioTools/CoreAudio/AudioPWM/PWMAudioMBED.h"
-#include "AudioTools/CoreAudio/AudioPWM/PWMAudioRP2040.h"
-#include "AudioTools/CoreAudio/AudioPWM/PWMAudioRenesas.h"
-#include "AudioTools/CoreAudio/AudioPWM/PWMAudioSTM32.h"
+#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioESP32.h"
+#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioMBED.h"
+#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioRP2040.h"
+#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioRenesas.h"
+#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioSTM32.h"
 // this is experimental at the moment
-#include "AudioTools/CoreAudio/AudioPWM/PWMAudioAVR.h"
+#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioAVR.h"
 
-namespace audio_tools {
+namespace audio_tools
+{
 
-/**
- * @brief Common functionality for PWM output. We generate audio using PWM
- * with a frequency that is above the hearing range. The sample rate is 
- * usually quite restricted, so we also automatically decimate the data.
- * Further info see PWMConfig
- * @ingroup io
- */
-class PWMAudioOutput : public AudioOutput {
- public:
-  ~PWMAudioOutput() {
-    if (pwm.isTimerStarted()) {
-      end();
+  /**
+   * @brief Common functionality for PWM output. We generate audio using PWM
+   * with a frequency that is above the hearing range. The sample rate is
+   * usually quite restricted, so we also automatically decimate the data.
+   * Further info see PWMConfig
+   * @ingroup io
+   */
+  class PWMAudioOutput : public AudioOutput
+  {
+  public:
+    ~PWMAudioOutput()
+    {
+      if (pwm.isTimerStarted())
+      {
+        end();
+      }
     }
-  }
 
-  virtual PWMConfig defaultConfig(RxTxMode mode=TX_MODE) { 
-    if (mode!=TX_MODE) LOGE("mode not supported: using TX_MODE");
-    return pwm.defaultConfig(); 
-  }
-
-  PWMConfig config() { return audio_config; }
-
-  /// updates the sample rate dynamically
-  void setAudioInfo(AudioInfo info) override {
-    TRACEI();
-    AudioOutput::cfg = info;
-    PWMConfig cfg = audio_config;
-    if (cfg.sample_rate != info.sample_rate || cfg.channels != info.channels ||
-        cfg.bits_per_sample != info.bits_per_sample) {
-      cfg.sample_rate = info.sample_rate;
-      cfg.bits_per_sample = info.bits_per_sample;
-      cfg.channels = info.channels;
-      end();
-      begin(cfg);
-      cfg.logInfo();
+    virtual PWMConfig defaultConfig(RxTxMode mode = TX_MODE)
+    {
+      if (mode != TX_MODE)
+        LOGE("mode not supported: using TX_MODE");
+      return pwm.defaultConfig();
     }
-  }
 
-  AudioInfo audioInfoOut() override {
-    AudioInfo result = audioInfo();
-    result.sample_rate = pwm.effectiveOutputSampleRate();
-    return result;
-  }
+    PWMConfig config() { return audio_config; }
 
-  /// starts the processing using Streams
-  bool begin(PWMConfig config) {
-    TRACED();
-    this->audio_config = config;
-    return begin();
-  }
+    /// updates the sample rate dynamically
+    void setAudioInfo(AudioInfo info) override
+    {
+      TRACEI();
+      AudioOutput::cfg = info;
+      PWMConfig cfg = audio_config;
+      if (cfg.sample_rate != info.sample_rate || cfg.channels != info.channels ||
+          cfg.bits_per_sample != info.bits_per_sample)
+      {
+        cfg.sample_rate = info.sample_rate;
+        cfg.bits_per_sample = info.bits_per_sample;
+        cfg.channels = info.channels;
+        end();
+        begin(cfg);
+        cfg.logInfo();
+      }
+    }
 
-  bool begin() {
-    TRACED();
-    AudioOutput::setAudioInfo(audio_config);
-    return pwm.begin(audio_config);
-  }
+    AudioInfo audioInfoOut() override
+    {
+      AudioInfo result = audioInfo();
+      result.sample_rate = pwm.effectiveOutputSampleRate();
+      return result;
+    }
 
-  virtual void end() override { pwm.end(); }
+    /// starts the processing using Streams
+    bool begin(PWMConfig config)
+    {
+      TRACED();
+      this->audio_config = config;
+      return begin();
+    }
 
-  int availableForWrite() override { return pwm.availableForWrite(); }
+    bool begin()
+    {
+      TRACED();
+      AudioOutput::setAudioInfo(audio_config);
+      return pwm.begin(audio_config);
+    }
 
-  // blocking write for an array: we expect a singed value and convert it into a
-  // unsigned
-  size_t write(const uint8_t *data, size_t len) override {
-    return pwm.write(data, len);
-  }
+    virtual void end() override { pwm.end(); }
 
-  // When the timer does not have enough data we increase the underflow_count;
-  uint32_t underflowsPerSecond() { return pwm.underflowsPerSecond(); }
-  // provides the effectivly measured output frames per second
-  uint32_t framesPerSecond() { return pwm.framesPerSecond(); }
+    int availableForWrite() override { return pwm.availableForWrite(); }
 
-  /// Provides access to the driver
-  PWMDriver *driver() { return &pwm; }
-  /// You can assign your own custom buffer impelementation: must be allocated
-  /// on the heap and will be cleaned up by this class
-  void setBuffer(BaseBuffer<uint8_t> *buffer) { pwm.setBuffer(buffer); }
+    // blocking write for an array: we expect a singed value and convert it into a
+    // unsigned
+    size_t write(const uint8_t *data, size_t len) override
+    {
+      return pwm.write(data, len);
+    }
 
- protected:
-  PWMConfig audio_config;
-  PWMDriver pwm;  // platform specific pwm
-};
+    // When the timer does not have enough data we increase the underflow_count;
+    uint32_t underflowsPerSecond() { return pwm.underflowsPerSecond(); }
+    // provides the effectivly measured output frames per second
+    uint32_t framesPerSecond() { return pwm.framesPerSecond(); }
 
+    /// Provides access to the driver
+    PWMDriver *driver() { return &pwm; }
+    /// You can assign your own custom buffer impelementation: must be allocated
+    /// on the heap and will be cleaned up by this class
+    void setBuffer(BaseBuffer<uint8_t> *buffer) { pwm.setBuffer(buffer); }
 
-}  // namespace audio_tools
+  protected:
+    PWMConfig audio_config;
+    PWMDriver pwm; // platform specific pwm
+  };
+
+} // namespace audio_tools
 
 #endif

@@ -1,10 +1,11 @@
 #pragma once
 
-#include "AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
 
-namespace audio_tools {
+namespace audio_tools
+{
 
-#include "AudioTools/AudioCodecs/AudioEncoded.h"
+#include "src/AudioTools/AudioCodecs/AudioEncoded.h"
 #include "stdlib.h"
 #include "tsdemux.h"
 
@@ -24,203 +25,242 @@ namespace audio_tools {
 #define ALLOC_MEM_INIT 0
 #endif
 
-struct AllocSize {
-  void *data = nullptr;
-  size_t size = 0;
+  struct AllocSize
+  {
+    void *data = nullptr;
+    size_t size = 0;
 
-  AllocSize() = default;
-  AllocSize(void *data, size_t size) {
-    this->data = data;
-    this->size = size;
-  }
-};
-
-/**
- * @brief MPEG-TS (MTS) decoder. Extracts the AAC audio data from a MPEG-TS
- * (MTS) data stream. You can define the relevant stream types via the API.
- * Required dependency: https://github.com/pschatzmann/arduino-tsdemux
- * @ingroup codecs
- * @ingroup decoder
- * @author Phil Schatzmann
- * @copyright GPLv3
- */
-
-class MTSDecoderTSDemux : public AudioDecoder {
- public:
-  MTSDecoderTSDemux() { self = this; };
-  MTSDecoderTSDemux(AudioDecoder &dec) { p_dec = &dec; };
-
-  bool begin() override {
-    TRACED();
-    // automatically close when called multiple times
-    if (is_active) {
-      end();
+    AllocSize() = default;
+    AllocSize(void *data, size_t size)
+    {
+      this->data = data;
+      this->size = size;
     }
+  };
 
-    if (p_dec) p_dec->begin();
+  /**
+   * @brief MPEG-TS (MTS) decoder. Extracts the AAC audio data from a MPEG-TS
+   * (MTS) data stream. You can define the relevant stream types via the API.
+   * Required dependency: https://github.com/pschatzmann/arduino-tsdemux
+   * @ingroup codecs
+   * @ingroup decoder
+   * @author Phil Schatzmann
+   * @copyright GPLv3
+   */
 
-    is_active = true;
+  class MTSDecoderTSDemux : public AudioDecoder
+  {
+  public:
+    MTSDecoderTSDemux() { self = this; };
+    MTSDecoderTSDemux(AudioDecoder &dec) { p_dec = &dec; };
 
-    // create the pids we plan on printing
-    memset(print_pids, 0, sizeof(print_pids));
-
-    // set default values onto the context.
-    if (tsd_context_init(&ctx) != TSD_OK) {
-      TRACEE();
-      is_active = false;
-    }
-
-    // log memory allocations ?
-    if (is_alloc_active) {
-      ctx.malloc = log_malloc;
-      ctx.realloc = log_realloc;
-      ctx.calloc = log_calloc;
-      ctx.free = log_free;
-    }
-
-    // default supported stream types
-    if (stream_types.empty()) {
-      addStreamType(TSD_PMT_STREAM_TYPE_PES_METADATA);
-      addStreamType(TSD_PMT_STREAM_TYPE_AUDIO_AAC);
-    }
-
-    // add a callback.
-    // the callback is used to determine which PIDs contain the data we want
-    // to demux. We also receive PES data for any PIDs that we register later
-    // on.
-    if (tsd_set_event_callback(&ctx, event_cb) != TSD_OK) {
-      TRACEE();
-      is_active = false;
-    }
-    return true;
-  }
-
-  void end() override {
-    TRACED();
-    if (p_dec) p_dec->begin();
-
-    // finally end the demux process which will flush any remaining PES data.
-    tsd_demux_end(&ctx);
-
-    // destroy context
-    tsd_context_destroy(&ctx);
-
-    is_active = false;
-  }
-
-  virtual operator bool() override { return is_active; }
-
-  const char *mime() { return "video/MP2T"; }
-
-  size_t write(const uint8_t *data, size_t len) override {
-    if (!is_active) return 0;
-    LOGD("MTSDecoderTSDemux::write: %d", (int)len);
-    size_t result = buffer.writeArray((uint8_t *)data, len);
-    // demux
-    demux(underflowLimit);
-    return result;
-  }
-
-  void flush() { demux(0); }
-
-  void clearStreamTypes() {
-    TRACED();
-    stream_types.clear();
-  }
-
-  void addStreamType(TSDPMTStreamType type) {
-    TRACED();
-    stream_types.push_back(type);
-  }
-
-  bool isStreamTypeActive(TSDPMTStreamType type) {
-    for (int j = 0; j < stream_types.size(); j++) {
-      if (stream_types[j] == type) return true;
-    }
-    return false;
-  }
-
-  /// Set a new write buffer size (default is 2000)
-  void resizeBuffer(int size) { buffer.resize(size); }
-
-  /// Activate logging for memory allocations
-  void setMemoryAllocationLogging(bool flag) { is_alloc_active = flag; }
-
-  /// Defines where the decoded result is written to
-  void setOutput(AudioStream &out_stream) override {
-    if (p_dec) {
-      p_dec->setOutput(out_stream);
-    } else {
-      AudioDecoder::setOutput(out_stream);
-    }
-  }
-
-  /// Defines where the decoded result is written to
-  void setOutput(AudioOutput &out_stream) override {
-    if (p_dec) {
-      p_dec->setOutput(out_stream);
-    } else {
-      AudioDecoder::setOutput(out_stream);
-    }
-  }
-
-  /// Defines where the decoded result is written to
-  void setOutput(Print &out_stream) override {
-    if (p_dec) {
-      p_dec->setOutput(out_stream);
-    } else {
-      AudioDecoder::setOutput(out_stream);
-    }
-  }
-
- protected:
-  static MTSDecoderTSDemux *self;
-  int underflowLimit = MTS_UNDERFLOW_LIMIT;
-  bool is_active = false;
-  bool is_write_active = false;
-  bool is_alloc_active = false;
-  TSDemuxContext ctx;
-  uint16_t print_pids[MTS_PRINT_PIDS_LEN] = {0};
-  SingleBuffer<uint8_t> buffer{MTS_WRITE_BUFFER_SIZE};
-  Vector<TSDPMTStreamType> stream_types;
-  Vector<AllocSize> alloc_vector;
-  AudioDecoder *p_dec = nullptr;
-
-  void set_write_active(bool flag) {
-    // LOGD("is_write_active: %s", flag ? "true":"false");
-    is_write_active = flag;
-  }
-
-  /// Determines if we are at the beginning of a new file
-  bool is_new_file(uint8_t *data) {
-    bool payloadUnitStartIndicator = (data[1] & 0x40) >> 6;
-    bool result = data[0] == 0x47 && payloadUnitStartIndicator;
-    return result;
-  }
-
-  void demux(int limit) {
-    TRACED();
-    TSDCode res = TSD_OK;
-    int count = 0;
-    while (res == TSD_OK && buffer.available() >= limit) {
-      // Unfortunatly we need to reset the demux after each file
-      if (is_new_file(buffer.data())) {
-        LOGD("parsing new file");
-        begin();
+    bool begin() override
+    {
+      TRACED();
+      // automatically close when called multiple times
+      if (is_active)
+      {
+        end();
       }
-      size_t len = 0;
-      res = tsd_demux(&ctx, (void *)buffer.data(), buffer.available(), &len);
-      // remove processed bytes
-      buffer.clearArray(len);
-      // get next bytes
-      count++;
-      if (res != TSD_OK) logResult(res);
-    }
-    LOGD("Number of demux calls: %d", count);
-  }
 
-  void logResult(TSDCode code) {
-    switch (code) {
+      if (p_dec)
+        p_dec->begin();
+
+      is_active = true;
+
+      // create the pids we plan on printing
+      memset(print_pids, 0, sizeof(print_pids));
+
+      // set default values onto the context.
+      if (tsd_context_init(&ctx) != TSD_OK)
+      {
+        TRACEE();
+        is_active = false;
+      }
+
+      // log memory allocations ?
+      if (is_alloc_active)
+      {
+        ctx.malloc = log_malloc;
+        ctx.realloc = log_realloc;
+        ctx.calloc = log_calloc;
+        ctx.free = log_free;
+      }
+
+      // default supported stream types
+      if (stream_types.empty())
+      {
+        addStreamType(TSD_PMT_STREAM_TYPE_PES_METADATA);
+        addStreamType(TSD_PMT_STREAM_TYPE_AUDIO_AAC);
+      }
+
+      // add a callback.
+      // the callback is used to determine which PIDs contain the data we want
+      // to demux. We also receive PES data for any PIDs that we register later
+      // on.
+      if (tsd_set_event_callback(&ctx, event_cb) != TSD_OK)
+      {
+        TRACEE();
+        is_active = false;
+      }
+      return true;
+    }
+
+    void end() override
+    {
+      TRACED();
+      if (p_dec)
+        p_dec->begin();
+
+      // finally end the demux process which will flush any remaining PES data.
+      tsd_demux_end(&ctx);
+
+      // destroy context
+      tsd_context_destroy(&ctx);
+
+      is_active = false;
+    }
+
+    virtual operator bool() override { return is_active; }
+
+    const char *mime() { return "video/MP2T"; }
+
+    size_t write(const uint8_t *data, size_t len) override
+    {
+      if (!is_active)
+        return 0;
+      LOGD("MTSDecoderTSDemux::write: %d", (int)len);
+      size_t result = buffer.writeArray((uint8_t *)data, len);
+      // demux
+      demux(underflowLimit);
+      return result;
+    }
+
+    void flush() { demux(0); }
+
+    void clearStreamTypes()
+    {
+      TRACED();
+      stream_types.clear();
+    }
+
+    void addStreamType(TSDPMTStreamType type)
+    {
+      TRACED();
+      stream_types.push_back(type);
+    }
+
+    bool isStreamTypeActive(TSDPMTStreamType type)
+    {
+      for (int j = 0; j < stream_types.size(); j++)
+      {
+        if (stream_types[j] == type)
+          return true;
+      }
+      return false;
+    }
+
+    /// Set a new write buffer size (default is 2000)
+    void resizeBuffer(int size) { buffer.resize(size); }
+
+    /// Activate logging for memory allocations
+    void setMemoryAllocationLogging(bool flag) { is_alloc_active = flag; }
+
+    /// Defines where the decoded result is written to
+    void setOutput(AudioStream &out_stream) override
+    {
+      if (p_dec)
+      {
+        p_dec->setOutput(out_stream);
+      }
+      else
+      {
+        AudioDecoder::setOutput(out_stream);
+      }
+    }
+
+    /// Defines where the decoded result is written to
+    void setOutput(AudioOutput &out_stream) override
+    {
+      if (p_dec)
+      {
+        p_dec->setOutput(out_stream);
+      }
+      else
+      {
+        AudioDecoder::setOutput(out_stream);
+      }
+    }
+
+    /// Defines where the decoded result is written to
+    void setOutput(Print &out_stream) override
+    {
+      if (p_dec)
+      {
+        p_dec->setOutput(out_stream);
+      }
+      else
+      {
+        AudioDecoder::setOutput(out_stream);
+      }
+    }
+
+  protected:
+    static MTSDecoderTSDemux *self;
+    int underflowLimit = MTS_UNDERFLOW_LIMIT;
+    bool is_active = false;
+    bool is_write_active = false;
+    bool is_alloc_active = false;
+    TSDemuxContext ctx;
+    uint16_t print_pids[MTS_PRINT_PIDS_LEN] = {0};
+    SingleBuffer<uint8_t> buffer{MTS_WRITE_BUFFER_SIZE};
+    Vector<TSDPMTStreamType> stream_types;
+    Vector<AllocSize> alloc_vector;
+    AudioDecoder *p_dec = nullptr;
+
+    void set_write_active(bool flag)
+    {
+      // LOGD("is_write_active: %s", flag ? "true":"false");
+      is_write_active = flag;
+    }
+
+    /// Determines if we are at the beginning of a new file
+    bool is_new_file(uint8_t *data)
+    {
+      bool payloadUnitStartIndicator = (data[1] & 0x40) >> 6;
+      bool result = data[0] == 0x47 && payloadUnitStartIndicator;
+      return result;
+    }
+
+    void demux(int limit)
+    {
+      TRACED();
+      TSDCode res = TSD_OK;
+      int count = 0;
+      while (res == TSD_OK && buffer.available() >= limit)
+      {
+        // Unfortunatly we need to reset the demux after each file
+        if (is_new_file(buffer.data()))
+        {
+          LOGD("parsing new file");
+          begin();
+        }
+        size_t len = 0;
+        res = tsd_demux(&ctx, (void *)buffer.data(), buffer.available(), &len);
+        // remove processed bytes
+        buffer.clearArray(len);
+        // get next bytes
+        count++;
+        if (res != TSD_OK)
+          logResult(res);
+      }
+      LOGD("Number of demux calls: %d", count);
+    }
+
+    void logResult(TSDCode code)
+    {
+      switch (code)
+      {
       case TSD_OK:
         LOGD("TSD_OK");
         break;
@@ -266,207 +306,254 @@ class MTSDecoderTSDemux : public AudioDecoder {
       case TSD_INVALID_POINTER_FIELD:
         LOGW("TSD_INVALID_POINTER_FIELD");
         break;
+      }
     }
-  }
 
-  // event callback
-  static void event_cb(TSDemuxContext *ctx, uint16_t pid, TSDEventId event_id,
-                       void *data) {
-    TRACED();
-    if (MTSDecoderTSDemux::self != nullptr) {
-      MTSDecoderTSDemux::self->event_cb_local(ctx, pid, event_id, data);
+    // event callback
+    static void event_cb(TSDemuxContext *ctx, uint16_t pid, TSDEventId event_id,
+                         void *data)
+    {
+      TRACED();
+      if (MTSDecoderTSDemux::self != nullptr)
+      {
+        MTSDecoderTSDemux::self->event_cb_local(ctx, pid, event_id, data);
+      }
     }
-  }
 
-  void event_cb_local(TSDemuxContext *ctx, uint16_t pid, TSDEventId event_id,
-                      void *data) {
-    if (event_id == TSD_EVENT_PAT) {
-      set_write_active(false);
-      print_pat(ctx, data);
-    } else if (event_id == TSD_EVENT_PMT) {
-      set_write_active(false);
-      print_pmt(ctx, data);
-    } else if (event_id == TSD_EVENT_PES) {
-      TSDPESPacket *pes = (TSDPESPacket *)data;
-      // This is where we write the PES data into our buffer.
-      LOGD("====================");
-      LOGD("PID %x PES Packet, Size: %zu, stream_id=%u, pts=%lu, dts=%lu", pid,
-           pes->data_bytes_length, pes->stream_id, (unsigned long)pes->pts,
-           (unsigned long)pes->dts);
-      // print out the PES Packet data if it's in our print list
-      int i;
-      AudioLogger logger = AudioLogger::instance();
-      for (i = 0; i < MTS_PRINT_PIDS_LEN; ++i) {
-        if (print_pids[i] == pid) {
-          // log data
-          if (logger.isLogging(AudioLogger::Debug)) {
-            logger.print("    PES data");
-            logger.print(is_write_active ? "active:" : "inactive:");
-            int j = 0;
-            while (j < pes->data_bytes_length) {
-              char n = pes->data_bytes[j];
-              logger.printCharHex(n);
-              ++j;
+    void event_cb_local(TSDemuxContext *ctx, uint16_t pid, TSDEventId event_id,
+                        void *data)
+    {
+      if (event_id == TSD_EVENT_PAT)
+      {
+        set_write_active(false);
+        print_pat(ctx, data);
+      }
+      else if (event_id == TSD_EVENT_PMT)
+      {
+        set_write_active(false);
+        print_pmt(ctx, data);
+      }
+      else if (event_id == TSD_EVENT_PES)
+      {
+        TSDPESPacket *pes = (TSDPESPacket *)data;
+        // This is where we write the PES data into our buffer.
+        LOGD("====================");
+        LOGD("PID %x PES Packet, Size: %zu, stream_id=%u, pts=%lu, dts=%lu", pid,
+             pes->data_bytes_length, pes->stream_id, (unsigned long)pes->pts,
+             (unsigned long)pes->dts);
+        // print out the PES Packet data if it's in our print list
+        int i;
+        AudioLogger logger = AudioLogger::instance();
+        for (i = 0; i < MTS_PRINT_PIDS_LEN; ++i)
+        {
+          if (print_pids[i] == pid)
+          {
+            // log data
+            if (logger.isLogging(AudioLogger::Debug))
+            {
+              logger.print("    PES data");
+              logger.print(is_write_active ? "active:" : "inactive:");
+              int j = 0;
+              while (j < pes->data_bytes_length)
+              {
+                char n = pes->data_bytes[j];
+                logger.printCharHex(n);
+                ++j;
+              }
+              logger.printChar('\n');
             }
-            logger.printChar('\n');
-          }
-          // output data
-          if (p_print != nullptr) {
-            // size_t eff = p_print->write(pes->data_bytes,
-            // pes->data_bytes_length);
-            size_t eff = writeData<uint8_t>(
-                p_print, (uint8_t *)pes->data_bytes, pes->data_bytes_length);
-            if (eff != pes->data_bytes_length) {
-              // we should not get here
-              TRACEE();
+            // output data
+            if (p_print != nullptr)
+            {
+              // size_t eff = p_print->write(pes->data_bytes,
+              // pes->data_bytes_length);
+              size_t eff = writeData<uint8_t>(
+                  p_print, (uint8_t *)pes->data_bytes, pes->data_bytes_length);
+              if (eff != pes->data_bytes_length)
+              {
+                // we should not get here
+                TRACEE();
+              }
             }
-          }
-          if (p_dec != nullptr) {
-            // size_t eff = p_print->write(pes->data_bytes,
-            // pes->data_bytes_length);
-            size_t eff = writeDataT<uint8_t,AudioDecoder>(
-                p_dec, (uint8_t *)pes->data_bytes, pes->data_bytes_length);
-            if (eff != pes->data_bytes_length) {
-              // we should not get here
-              TRACEE();
+            if (p_dec != nullptr)
+            {
+              // size_t eff = p_print->write(pes->data_bytes,
+              // pes->data_bytes_length);
+              size_t eff = writeDataT<uint8_t, AudioDecoder>(
+                  p_dec, (uint8_t *)pes->data_bytes, pes->data_bytes_length);
+              if (eff != pes->data_bytes_length)
+              {
+                // we should not get here
+                TRACEE();
+              }
             }
           }
         }
       }
+      else if (event_id == TSD_EVENT_ADAP_FIELD_PRV_DATA)
+      {
+        set_write_active(false);
+        // we're only watching for SCTE Adaptions Field Private Data,
+        // so we know that we must parse it as a list of descritors.
+        TSDAdaptationField *adap_field = (TSDAdaptationField *)data;
+        TSDDescriptor *descriptors = NULL;
+        size_t descriptors_length = 0;
+        tsd_descriptor_extract(ctx, adap_field->private_data_bytes,
+                               adap_field->transport_private_data_length,
+                               &descriptors, &descriptors_length);
 
-    } else if (event_id == TSD_EVENT_ADAP_FIELD_PRV_DATA) {
-      set_write_active(false);
-      // we're only watching for SCTE Adaptions Field Private Data,
-      // so we know that we must parse it as a list of descritors.
-      TSDAdaptationField *adap_field = (TSDAdaptationField *)data;
-      TSDDescriptor *descriptors = NULL;
-      size_t descriptors_length = 0;
-      tsd_descriptor_extract(ctx, adap_field->private_data_bytes,
-                             adap_field->transport_private_data_length,
-                             &descriptors, &descriptors_length);
+        LOGD("====================");
+        LOGD("Descriptors - Adaptation Fields");
+        int i = 0;
+        for (; i < descriptors_length; ++i)
+        {
+          TSDDescriptor *des = &descriptors[i];
+          LOGD("  %d) tag: (0x%04X) %s", i, des->tag,
+               descriptor_tag_to_str(des->tag));
+          LOGD("      length: %d", des->length);
+          print_descriptor_info(des);
+        }
+      }
+    }
 
+    void print_pat(TSDemuxContext *ctx, void *data)
+    {
       LOGD("====================");
-      LOGD("Descriptors - Adaptation Fields");
-      int i = 0;
-      for (; i < descriptors_length; ++i) {
-        TSDDescriptor *des = &descriptors[i];
-        LOGD("  %d) tag: (0x%04X) %s", i, des->tag,
+      TSDPATData *pat = (TSDPATData *)data;
+      size_t len = pat->length;
+      size_t i;
+      LOGD("PAT, Length %d", (int)pat->length);
+
+      if (len > 1)
+      {
+        LOGD("number of progs: %d", (int)len);
+      }
+      for (i = 0; i < len; ++i)
+      {
+        LOGD("  %d) prog num: 0x%X, pid: 0x%X", (int)i, pat->program_number[i],
+             pat->pid[i]);
+      }
+    }
+
+    void print_pmt(TSDemuxContext *ctx, void *data)
+    {
+      LOGD("====================");
+      LOGD("PMT");
+      TSDPMTData *pmt = (TSDPMTData *)data;
+      LOGD("PCR PID: 0x%04X", pmt->pcr_pid);
+      LOGD("program info length: %d", (int)pmt->program_info_length);
+      LOGD("descriptors length: %d", (int)pmt->descriptors_length);
+      size_t i;
+
+      for (i = 0; i < pmt->descriptors_length; ++i)
+      {
+        TSDDescriptor *des = &pmt->descriptors[i];
+        LOGD("  %d) tag: (0x%04X) %s", (int)i, des->tag,
              descriptor_tag_to_str(des->tag));
-        LOGD("      length: %d", des->length);
+        LOGD("     length: %d", des->length);
         print_descriptor_info(des);
       }
-    }
-  }
 
-  void print_pat(TSDemuxContext *ctx, void *data) {
-    LOGD("====================");
-    TSDPATData *pat = (TSDPATData *)data;
-    size_t len = pat->length;
-    size_t i;
-    LOGD("PAT, Length %d", (int)pat->length);
+      LOGD("program elements length: %d", (int)pmt->program_elements_length);
+      for (i = 0; i < pmt->program_elements_length; ++i)
+      {
+        TSDProgramElement *prog = &pmt->program_elements[i];
+        LOGD("  -----Program #%d", (int)i);
+        LOGD("  stream type: (0x%04X)  %s", prog->stream_type,
+             stream_type_to_str((TSDPESStreamId)(prog->stream_type)));
+        LOGD("  elementary pid: 0x%04X", prog->elementary_pid);
+        LOGD("  es info length: %d", prog->es_info_length);
+        LOGD("  descriptors length: %d", (int)prog->descriptors_length);
 
-    if (len > 1) {
-      LOGD("number of progs: %d", (int)len);
-    }
-    for (i = 0; i < len; ++i) {
-      LOGD("  %d) prog num: 0x%X, pid: 0x%X", (int)i, pat->program_number[i],
-           pat->pid[i]);
-    }
-  }
-
-  void print_pmt(TSDemuxContext *ctx, void *data) {
-    LOGD("====================");
-    LOGD("PMT");
-    TSDPMTData *pmt = (TSDPMTData *)data;
-    LOGD("PCR PID: 0x%04X", pmt->pcr_pid);
-    LOGD("program info length: %d", (int)pmt->program_info_length);
-    LOGD("descriptors length: %d", (int)pmt->descriptors_length);
-    size_t i;
-
-    for (i = 0; i < pmt->descriptors_length; ++i) {
-      TSDDescriptor *des = &pmt->descriptors[i];
-      LOGD("  %d) tag: (0x%04X) %s", (int)i, des->tag,
-           descriptor_tag_to_str(des->tag));
-      LOGD("     length: %d", des->length);
-      print_descriptor_info(des);
-    }
-
-    LOGD("program elements length: %d", (int)pmt->program_elements_length);
-    for (i = 0; i < pmt->program_elements_length; ++i) {
-      TSDProgramElement *prog = &pmt->program_elements[i];
-      LOGD("  -----Program #%d", (int)i);
-      LOGD("  stream type: (0x%04X)  %s", prog->stream_type,
-           stream_type_to_str((TSDPESStreamId)(prog->stream_type)));
-      LOGD("  elementary pid: 0x%04X", prog->elementary_pid);
-      LOGD("  es info length: %d", prog->es_info_length);
-      LOGD("  descriptors length: %d", (int)prog->descriptors_length);
-
-      if (isStreamTypeActive((TSDPMTStreamType)prog->stream_type)) {
-        set_write_active(true);
-      }
-
-      // keep track of metadata pids, we'll print the data for these
-      for (int j = 0; j < stream_types.size(); j++) {
-        add_print_pid(prog, stream_types[j]);
-      }
-
-      // we'll register to listen to the PES data for this program.
-      int reg_types = TSD_REG_PES;
-
-      size_t j;
-      for (j = 0; j < prog->descriptors_length; ++j) {
-        TSDDescriptor *des = &prog->descriptors[j];
-        LOGD("    %d) tag: (0x%04X) %s", (int)j, des->tag,
-             descriptor_tag_to_str(des->tag));
-        LOGD("         length: %d", des->length);
-        print_descriptor_info(des);
-
-        // if this tag is the SCTE Adaption field private data descriptor,
-        // we'll also register for the Adaptation Field Privae Data.
-        if (des->tag == 0x97) {
-          reg_types |= TSD_REG_ADAPTATION_FIELD;
+        if (isStreamTypeActive((TSDPMTStreamType)prog->stream_type))
+        {
+          set_write_active(true);
         }
+
+        // keep track of metadata pids, we'll print the data for these
+        for (int j = 0; j < stream_types.size(); j++)
+        {
+          add_print_pid(prog, stream_types[j]);
+        }
+
+        // we'll register to listen to the PES data for this program.
+        int reg_types = TSD_REG_PES;
+
+        size_t j;
+        for (j = 0; j < prog->descriptors_length; ++j)
+        {
+          TSDDescriptor *des = &prog->descriptors[j];
+          LOGD("    %d) tag: (0x%04X) %s", (int)j, des->tag,
+               descriptor_tag_to_str(des->tag));
+          LOGD("         length: %d", des->length);
+          print_descriptor_info(des);
+
+          // if this tag is the SCTE Adaption field private data descriptor,
+          // we'll also register for the Adaptation Field Privae Data.
+          if (des->tag == 0x97)
+          {
+            reg_types |= TSD_REG_ADAPTATION_FIELD;
+          }
+        }
+
+        // register all the PIDs we come across.
+        tsd_register_pid(ctx, prog->elementary_pid, reg_types);
       }
-
-      // register all the PIDs we come across.
-      tsd_register_pid(ctx, prog->elementary_pid, reg_types);
     }
-  }
 
-  void add_print_pid(TSDProgramElement *prog, TSDPMTStreamType type) {
-    if (prog->stream_type == type) {
-      int k;
-      for (k = 0; k < MTS_PRINT_PIDS_LEN; ++k) {
-        // find a spare slot in the pids
-        if (print_pids[k] == 0) {
-          print_pids[k] = prog->elementary_pid;
-          break;
+    void add_print_pid(TSDProgramElement *prog, TSDPMTStreamType type)
+    {
+      if (prog->stream_type == type)
+      {
+        int k;
+        for (k = 0; k < MTS_PRINT_PIDS_LEN; ++k)
+        {
+          // find a spare slot in the pids
+          if (print_pids[k] == 0)
+          {
+            print_pids[k] = prog->elementary_pid;
+            break;
+          }
         }
       }
     }
-  }
 
-  const char *stream_type_to_str(TSDPESStreamId stream_id) {
-    if (stream_id >= 0x1C && stream_id <= 0x7F && stream_id != 0x24 &&
-        stream_id != 0x42) {
-      stream_id = (TSDPESStreamId)0x1C;
-    } else if (stream_id >= 0x8A && stream_id <= 0x8F) {
-      stream_id = (TSDPESStreamId)0x8A;
-    } else if (stream_id >= 0x93 && stream_id <= 0x94) {
-      stream_id = (TSDPESStreamId)0x93;
-    } else if (stream_id >= 0x96 && stream_id <= 0x9F) {
-      stream_id = (TSDPESStreamId)0x96;
-    } else if (stream_id >= 0xA1 && stream_id <= 0xBF) {
-      stream_id = (TSDPESStreamId)0xA1;
-    } else if (stream_id >= 0xC4 && stream_id <= 0xE9) {
-      stream_id = (TSDPESStreamId)0xC4;
-    } else if (stream_id >= 0xEB && stream_id <= 0xFF) {
-      stream_id = (TSDPESStreamId)0xEB;
-    }
+    const char *stream_type_to_str(TSDPESStreamId stream_id)
+    {
+      if (stream_id >= 0x1C && stream_id <= 0x7F && stream_id != 0x24 &&
+          stream_id != 0x42)
+      {
+        stream_id = (TSDPESStreamId)0x1C;
+      }
+      else if (stream_id >= 0x8A && stream_id <= 0x8F)
+      {
+        stream_id = (TSDPESStreamId)0x8A;
+      }
+      else if (stream_id >= 0x93 && stream_id <= 0x94)
+      {
+        stream_id = (TSDPESStreamId)0x93;
+      }
+      else if (stream_id >= 0x96 && stream_id <= 0x9F)
+      {
+        stream_id = (TSDPESStreamId)0x96;
+      }
+      else if (stream_id >= 0xA1 && stream_id <= 0xBF)
+      {
+        stream_id = (TSDPESStreamId)0xA1;
+      }
+      else if (stream_id >= 0xC4 && stream_id <= 0xE9)
+      {
+        stream_id = (TSDPESStreamId)0xC4;
+      }
+      else if (stream_id >= 0xEB && stream_id <= 0xFF)
+      {
+        stream_id = (TSDPESStreamId)0xEB;
+      }
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wswitch"
-    switch (stream_id) {
+      switch (stream_id)
+      {
       case 0x00:
         return "ITU-T | ISO/IEC Reserved";
       case 0x01:
@@ -591,27 +678,38 @@ class MTSDecoderTSDemux : public AudioDecoder {
         return "ATSC User Private Program Elements";
       default:
         return "Unknown";
-    }
+      }
 #pragma GCC diagnostic pop
-  }
-
-  const char *descriptor_tag_to_str(uint8_t tag) {
-    if (tag >= 0x24 && tag <= 0x27) {
-      tag = 0x24;
-    } else if (tag >= 0x29 && tag <= 0x35) {
-      tag = 0x29;
-    } else if (tag >= 0x3A && tag <= 0x3F) {
-      tag = 0x3A;
-    } else if (tag >= 0x40 && tag <= 0x51) {
-      tag = 0x40;
-    } else if (tag >= 0x98 && tag <= 0x9F) {
-      tag = 0x98;
     }
+
+    const char *descriptor_tag_to_str(uint8_t tag)
+    {
+      if (tag >= 0x24 && tag <= 0x27)
+      {
+        tag = 0x24;
+      }
+      else if (tag >= 0x29 && tag <= 0x35)
+      {
+        tag = 0x29;
+      }
+      else if (tag >= 0x3A && tag <= 0x3F)
+      {
+        tag = 0x3A;
+      }
+      else if (tag >= 0x40 && tag <= 0x51)
+      {
+        tag = 0x40;
+      }
+      else if (tag >= 0x98 && tag <= 0x9F)
+      {
+        tag = 0x98;
+      }
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wswitch"
 
-    switch (tag) {
+      switch (tag)
+      {
       case 0x00:
       case 0x01:
         return "ISO/IEC 13818 Reserved";
@@ -875,148 +973,166 @@ class MTSDecoderTSDemux : public AudioDecoder {
         return "IC3D_event_info_descriptor";
       case 0xEC:
         return "MDTV hybrid stereoscopic service descriptor";
-    }
+      }
 #pragma GCC diagnostic pop
-    return "Unknown";
-  }
+      return "Unknown";
+    }
 
-  void print_descriptor_info(TSDDescriptor *desc) {
-    // print out some interesting descriptor data
-    switch (desc->tag) {
-      case 0x05:  // Registration descriptor
+    void print_descriptor_info(TSDDescriptor *desc)
+    {
+      // print out some interesting descriptor data
+      switch (desc->tag)
+      {
+      case 0x05: // Registration descriptor
       {
         TSDDescriptorRegistration res;
         if (TSD_OK == tsd_parse_descriptor_registration(
-                          desc->data, desc->data_length, &res)) {
+                          desc->data, desc->data_length, &res))
+        {
           LOGD("\n  format identififer: 0x%08X", res.format_identifier);
         }
-      } break;
-      case 0x0A:  // ISO 639 Language descriptor
+      }
+      break;
+      case 0x0A: // ISO 639 Language descriptor
       {
         TSDDescriptorISO639Language res;
         if (TSD_OK == tsd_parse_descriptor_iso639_language(
-                          desc->data, desc->data_length, &res)) {
+                          desc->data, desc->data_length, &res))
+        {
           LOGD("\n");
           int i = 0;
-          for (; i < res.language_length; ++i) {
+          for (; i < res.language_length; ++i)
+          {
             LOGD(" ISO Language Code: 0x%08X, audio type: 0x%02x",
                  res.iso_language_code[i], res.audio_type[i]);
           }
           LOGD("\n");
         }
-      } break;
-      case 0x0E:  // Maximum bitrate descriptor
+      }
+      break;
+      case 0x0E: // Maximum bitrate descriptor
       {
         TSDDescriptorMaxBitrate res;
         if (TSD_OK == tsd_parse_descriptor_max_bitrate(
-                          desc->data, desc->data_length, &res)) {
+                          desc->data, desc->data_length, &res))
+        {
           LOGD(" Maximum Bitrate: %d x 50 bytes/second", res.max_bitrate);
         }
-      } break;
-      default: {
+      }
+      break;
+      default:
+      {
         LOGW(" Unknown Descriptor: 0x%x ", desc->tag);
-      } break;
+      }
+      break;
+      }
     }
-  }
 
-  static void *log_malloc(size_t size) {
-    void *result = nullptr;
+    static void *log_malloc(size_t size)
+    {
+      void *result = nullptr;
 #if defined(ESP32)
-    result = ps_malloc(size);
-    if (result != nullptr) return result;
+      result = ps_malloc(size);
+      if (result != nullptr)
+        return result;
 #endif
-    result = malloc(size);
-    LOGI("malloc(%d) -> %p %s", (int)size, result,
-         result != NULL ? "OK" : "ERROR");
-    return result;
-  }
+      result = malloc(size);
+      LOGI("malloc(%d) -> %p %s", (int)size, result,
+           result != NULL ? "OK" : "ERROR");
+      return result;
+    }
 
-  static void *log_calloc(size_t num, size_t size) {
-    void *result = nullptr;
+    static void *log_calloc(size_t num, size_t size)
+    {
+      void *result = nullptr;
 #if defined(ESP32)
-    result = ps_calloc(num, size);
-    if (result != nullptr) return result;
+      result = ps_calloc(num, size);
+      if (result != nullptr)
+        return result;
 #endif
-    result = calloc(num, size);
-    LOGI("calloc(%d) -> %p %s", (int)(num * size), result,
-         result != NULL ? "OK" : "ERROR");
-    return result;
-  }
+      result = calloc(num, size);
+      LOGI("calloc(%d) -> %p %s", (int)(num * size), result,
+           result != NULL ? "OK" : "ERROR");
+      return result;
+    }
 
-  static void *log_realloc(void *ptr, size_t size) {
-    void *result = nullptr;
+    static void *log_realloc(void *ptr, size_t size)
+    {
+      void *result = nullptr;
 #if defined(ESP32)
-    result = ps_realloc(ptr, size);
-    if (result != nullptr) return result;
+      result = ps_realloc(ptr, size);
+      if (result != nullptr)
+        return result;
 #endif
-    result = realloc(ptr, size);
-    LOGI("realloc(%d) -> %p %s", (int)size, result,
-         result != NULL ? "OK" : "ERROR");
-    return result;
-  }
+      result = realloc(ptr, size);
+      LOGI("realloc(%d) -> %p %s", (int)size, result,
+           result != NULL ? "OK" : "ERROR");
+      return result;
+    }
 
-  static void log_free(void *mem) {
-    LOGD("free(%p)", mem);
-    free(mem);
-  }
+    static void log_free(void *mem)
+    {
+      LOGD("free(%p)", mem);
+      free(mem);
+    }
 
-  //   // store allocated size in first bytes
-  // static void* log_malloc (size_t size) {
-  //     void *result = malloc(size);
-  //     memset(result, 0, size);
-  //     AllocSize entry{result, size};
-  //     self->alloc_vector.push_back(entry);
-  //     assert(find_size(result)>=0);
-  //     LOGI("malloc(%d) -> %p %s\n", (int)size,result,
-  //     result!=NULL?"OK":"ERROR"); return result;
-  // }
+    //   // store allocated size in first bytes
+    // static void* log_malloc (size_t size) {
+    //     void *result = malloc(size);
+    //     memset(result, 0, size);
+    //     AllocSize entry{result, size};
+    //     self->alloc_vector.push_back(entry);
+    //     assert(find_size(result)>=0);
+    //     LOGI("malloc(%d) -> %p %s\n", (int)size,result,
+    //     result!=NULL?"OK":"ERROR"); return result;
+    // }
 
-  // static void* log_calloc(size_t num, size_t size){
-  //   return log_malloc(num*size);
-  // }
+    // static void* log_calloc(size_t num, size_t size){
+    //   return log_malloc(num*size);
+    // }
 
-  // static int find_size(void *ptr){
-  //   for (int j=0;j<self->alloc_vector.size();j++){
-  //     if (self->alloc_vector[j].data==ptr) return j;
-  //   }
-  //   return -1;
-  // }
+    // static int find_size(void *ptr){
+    //   for (int j=0;j<self->alloc_vector.size();j++){
+    //     if (self->alloc_vector[j].data==ptr) return j;
+    //   }
+    //   return -1;
+    // }
 
-  // static void* log_realloc(void *ptr, size_t size){
-  //     int pos = find_size(ptr);
-  //     void *result = nullptr;
-  //     if (pos>=0){
-  //       result =  realloc(ptr, size);
-  //       // store size in header
-  //       size_t old_size = self->alloc_vector[pos].size;
-  //       memset(result+old_size, 0, size-old_size);
-  //       self->alloc_vector[pos].size = size;
-  //     } else {
-  //       LOGE("realloc of unallocatd memory %p", ptr);
-  //       result =  realloc(ptr, size);
-  //       AllocSize entry{result, size};
-  //       self->alloc_vector.push_back(entry);
-  //       assert(find_size(result)>=0);
-  //     }
+    // static void* log_realloc(void *ptr, size_t size){
+    //     int pos = find_size(ptr);
+    //     void *result = nullptr;
+    //     if (pos>=0){
+    //       result =  realloc(ptr, size);
+    //       // store size in header
+    //       size_t old_size = self->alloc_vector[pos].size;
+    //       memset(result+old_size, 0, size-old_size);
+    //       self->alloc_vector[pos].size = size;
+    //     } else {
+    //       LOGE("realloc of unallocatd memory %p", ptr);
+    //       result =  realloc(ptr, size);
+    //       AllocSize entry{result, size};
+    //       self->alloc_vector.push_back(entry);
+    //       assert(find_size(result)>=0);
+    //     }
 
-  //     LOGI("realloc(%d) -> %p %s\n", (int)size, result,
-  //     result!=NULL?"OK":"ERROR"); return result;
-  // }
+    //     LOGI("realloc(%d) -> %p %s\n", (int)size, result,
+    //     result!=NULL?"OK":"ERROR"); return result;
+    // }
 
-  // static void log_free (void *mem){
-  //     LOGD("free(%p)\n", mem);
-  //     free(mem);
-  //     int pos = find_size(mem);
-  //     if (pos>=0){
-  //       self->alloc_vector.erase(pos);
-  //       assert(find_size(mem)==-1);
+    // static void log_free (void *mem){
+    //     LOGD("free(%p)\n", mem);
+    //     free(mem);
+    //     int pos = find_size(mem);
+    //     if (pos>=0){
+    //       self->alloc_vector.erase(pos);
+    //       assert(find_size(mem)==-1);
 
-  //     } else {
-  //       LOGE("free of unallocatd memory %p", mem);
-  //     }
-  // }
-};
-// init static variable
-MTSDecoderTSDemux *MTSDecoderTSDemux::self = nullptr;
+    //     } else {
+    //       LOGE("free of unallocatd memory %p", mem);
+    //     }
+    // }
+  };
+  // init static variable
+  MTSDecoderTSDemux *MTSDecoderTSDemux::self = nullptr;
 
-}  // namespace audio_tools
+} // namespace audio_tools

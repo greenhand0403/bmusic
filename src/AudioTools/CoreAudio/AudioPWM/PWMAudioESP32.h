@@ -1,146 +1,165 @@
 
 #pragma once
 #ifdef ESP32
-#include "AudioTools/CoreAudio/AudioPWM/PWMAudioBase.h"
+#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioBase.h"
 
-namespace audio_tools {
+namespace audio_tools
+{
 
-// forward declaration
-class PWMDriverESP32;
-/**
- * @typedef  DriverPWMBase
- * @brief Please use DriverPWMBase!
- */
-using PWMDriver = PWMDriverESP32;
+  // forward declaration
+  class PWMDriverESP32;
+  /**
+   * @typedef  DriverPWMBase
+   * @brief Please use DriverPWMBase!
+   */
+  using PWMDriver = PWMDriverESP32;
 
-/**
- * @brief Information for a PIN
- * @author Phil Schatzmann
- * @copyright GPLv3
- */
-struct PinInfoESP32 {
-  int pwm_channel;
-  int gpio;
-};
+  /**
+   * @brief Information for a PIN
+   * @author Phil Schatzmann
+   * @copyright GPLv3
+   */
+  struct PinInfoESP32
+  {
+    int pwm_channel;
+    int gpio;
+  };
 
-typedef PinInfoESP32 PinInfo;
+  typedef PinInfoESP32 PinInfo;
 
-/**
- * @brief Audio output to PWM pins for the ESP32. The ESP32 supports up to 16
- * channels.
- * @ingroup platform
- * @author Phil Schatzmann
- * @copyright GPLv3
- */
+  /**
+   * @brief Audio output to PWM pins for the ESP32. The ESP32 supports up to 16
+   * channels.
+   * @ingroup platform
+   * @author Phil Schatzmann
+   * @copyright GPLv3
+   */
 
-class PWMDriverESP32 : public DriverPWMBase {
- public:
-  // friend void pwm_callback(void*ptr);
+  class PWMDriverESP32 : public DriverPWMBase
+  {
+  public:
+    // friend void pwm_callback(void*ptr);
 
-  PWMDriverESP32() { TRACED(); }
+    PWMDriverESP32() { TRACED(); }
 
-  // Ends the output
-  virtual void end() {
-    TRACED();
-    timer.end();
-    is_timer_started = false;
-    for (int j = 0; j < audio_config.channels; j++) {
-#if ESP_IDF_VERSION > ESP_IDF_VERSION_VAL(5, 0, 0)
-      ledcDetach(pins[j].gpio);
-#else
-      ledcDetachPin(pins[j].gpio);
-#endif
-    }
-    deleteBuffer();
-  }
-
-  /// when we get the first write -> we activate the timer to start with the
-  /// output of data
-  virtual void startTimer() {
-    if (!timer) {
-      TRACEI();
-      timer.begin(pwm_callback, effectiveOutputSampleRate(), HZ);
-      actual_timer_frequency = effectiveOutputSampleRate();
-      is_timer_started = true;
-    }
-  }
-
-  /// Setup LED PWM
-  virtual void setupPWM() {
-    // frequency is driven by selected resolution
-    if (audio_config.pwm_frequency == 0){
-      audio_config.pwm_frequency = frequency(audio_config.resolution) * 1000;
-    }
-
-    pins.resize(audio_config.channels);
-    for (int j = 0; j < audio_config.channels; j++) {
-      pins[j].gpio = audio_config.pins()[j];
-#if ESP_IDF_VERSION > ESP_IDF_VERSION_VAL(5, 0, 0)
-      if (!ledcAttach(pins[j].gpio, audio_config.pwm_frequency,
-                      audio_config.resolution)) {
-        LOGE("ledcAttach: %d", pins[j].gpio);
-      }
-#else
-      int pwmChannel = j;
-      pins[j].pwm_channel = pwmChannel;
-      ledcSetup(pins[j].pwm_channel, audio_config.pwm_frequency,
-                audio_config.resolution);
-      ledcAttachPin(pins[j].gpio, pins[j].pwm_channel);
-#endif
-      LOGI("setupPWM: pin=%d, channel=%d, frequency=%u, resolution=%d",
-           pins[j].gpio, pins[j].pwm_channel, (unsigned)audio_config.pwm_frequency,
-           audio_config.resolution);
-    }
-    logPins();
-  }
-
-  void logPins() {
-    for (int j = 0; j < pins.size(); j++) {
-      LOGI("pin%d: %d", j, pins[j].gpio);
-    }
-  }
-
-  /// Setup ESP32 timer with callback
-  virtual void setupTimer() {
-    timer.setCallbackParameter(this);
-    timer.setIsSave(false);
-
-    if (actual_timer_frequency != effectiveOutputSampleRate()){
+    // Ends the output
+    virtual void end()
+    {
+      TRACED();
       timer.end();
-      startTimer();
-    }
-  }
-
-  /// write a pwm value to the indicated channel. The max value depends on the
-  /// resolution
-  virtual void pwmWrite(int channel, int value) {
+      is_timer_started = false;
+      for (int j = 0; j < audio_config.channels; j++)
+      {
 #if ESP_IDF_VERSION > ESP_IDF_VERSION_VAL(5, 0, 0)
-    ledcWrite(pins[channel].gpio, value);
+        ledcDetach(pins[j].gpio);
 #else
-    ledcWrite(pins[channel].pwm_channel, value);
+        ledcDetachPin(pins[j].gpio);
 #endif
-  }
+      }
+      deleteBuffer();
+    }
 
- protected:
-  Vector<PinInfo> pins;
-  TimerAlarmRepeating timer;
-  uint32_t actual_timer_frequency = 0;
+    /// when we get the first write -> we activate the timer to start with the
+    /// output of data
+    virtual void startTimer()
+    {
+      if (!timer)
+      {
+        TRACEI();
+        timer.begin(pwm_callback, effectiveOutputSampleRate(), HZ);
+        actual_timer_frequency = effectiveOutputSampleRate();
+        is_timer_started = true;
+      }
+    }
 
-  /// provides the max value for the indicated resulution
-  int maxUnsignedValue(int resolution) { return pow(2, resolution); }
+    /// Setup LED PWM
+    virtual void setupPWM()
+    {
+      // frequency is driven by selected resolution
+      if (audio_config.pwm_frequency == 0)
+      {
+        audio_config.pwm_frequency = frequency(audio_config.resolution) * 1000;
+      }
 
-  virtual int maxChannels() { return 16; };
+      pins.resize(audio_config.channels);
+      for (int j = 0; j < audio_config.channels; j++)
+      {
+        pins[j].gpio = audio_config.pins()[j];
+#if ESP_IDF_VERSION > ESP_IDF_VERSION_VAL(5, 0, 0)
+        if (!ledcAttach(pins[j].gpio, audio_config.pwm_frequency,
+                        audio_config.resolution))
+        {
+          LOGE("ledcAttach: %d", pins[j].gpio);
+        }
+#else
+        int pwmChannel = j;
+        pins[j].pwm_channel = pwmChannel;
+        ledcSetup(pins[j].pwm_channel, audio_config.pwm_frequency,
+                  audio_config.resolution);
+        ledcAttachPin(pins[j].gpio, pins[j].pwm_channel);
+#endif
+        LOGI("setupPWM: pin=%d, channel=%d, frequency=%u, resolution=%d",
+             pins[j].gpio, pins[j].pwm_channel, (unsigned)audio_config.pwm_frequency,
+             audio_config.resolution);
+      }
+      logPins();
+    }
 
-  /// provides the max value for the configured resulution
-  virtual int maxOutputValue() {
-    return maxUnsignedValue(audio_config.resolution);
-  }
+    void logPins()
+    {
+      for (int j = 0; j < pins.size(); j++)
+      {
+        LOGI("pin%d: %d", j, pins[j].gpio);
+      }
+    }
 
-  /// determiens the PWM frequency based on the requested resolution
-  float frequency(int resolution) {
+    /// Setup ESP32 timer with callback
+    virtual void setupTimer()
+    {
+      timer.setCallbackParameter(this);
+      timer.setIsSave(false);
+
+      if (actual_timer_frequency != effectiveOutputSampleRate())
+      {
+        timer.end();
+        startTimer();
+      }
+    }
+
+    /// write a pwm value to the indicated channel. The max value depends on the
+    /// resolution
+    virtual void pwmWrite(int channel, int value)
+    {
+#if ESP_IDF_VERSION > ESP_IDF_VERSION_VAL(5, 0, 0)
+      ledcWrite(pins[channel].gpio, value);
+#else
+      ledcWrite(pins[channel].pwm_channel, value);
+#endif
+    }
+
+  protected:
+    Vector<PinInfo> pins;
+    TimerAlarmRepeating timer;
+    uint32_t actual_timer_frequency = 0;
+
+    /// provides the max value for the indicated resulution
+    int maxUnsignedValue(int resolution) { return pow(2, resolution); }
+
+    virtual int maxChannels() { return 16; };
+
+    /// provides the max value for the configured resulution
+    virtual int maxOutputValue()
+    {
+      return maxUnsignedValue(audio_config.resolution);
+    }
+
+    /// determiens the PWM frequency based on the requested resolution
+    float frequency(int resolution)
+    {
 // On ESP32S2 and S3, the frequncy seems off by a factor of 2
 #if defined(ESP32S2) || defined(ESP32S3)
-    switch (resolution) {
+      switch (resolution)
+      {
       case 7:
         return 312.5;
       case 8:
@@ -151,10 +170,11 @@ class PWMDriverESP32 : public DriverPWMBase {
         return 39.0625;
       case 11:
         return 19.53125;
-    }
-    return 312.5;
+      }
+      return 312.5;
 #else
-    switch (resolution) {
+      switch (resolution)
+      {
       case 8:
         return 312.5;
       case 9:
@@ -163,20 +183,22 @@ class PWMDriverESP32 : public DriverPWMBase {
         return 78.125;
       case 11:
         return 39.0625;
-    }
-    return 312.5;
+      }
+      return 312.5;
 #endif
-  }
-
-  /// timer callback: write the next frame to the pins
-  static void pwm_callback(void *ptr) {
-    PWMDriverESP32 *accessAudioPWM = (PWMDriverESP32 *)ptr;
-    if (accessAudioPWM != nullptr) {
-      accessAudioPWM->playNextFrame();
     }
-  }
-};
 
-}  // namespace audio_tools
+    /// timer callback: write the next frame to the pins
+    static void pwm_callback(void *ptr)
+    {
+      PWMDriverESP32 *accessAudioPWM = (PWMDriverESP32 *)ptr;
+      if (accessAudioPWM != nullptr)
+      {
+        accessAudioPWM->playNextFrame();
+      }
+    }
+  };
+
+} // namespace audio_tools
 
 #endif

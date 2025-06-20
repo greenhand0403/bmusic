@@ -10,7 +10,7 @@
 #endif
 
 #if A2DP_I2S_AUDIOTOOLS
-#include "AudioTools.h"
+#include "src/AudioTools.h"
 #endif
 
 /**
@@ -19,8 +19,9 @@
  * @ingroup a2dp
  * @copyright Apache License Version 2
  */
-class BluetoothA2DPOutput {
- public:
+class BluetoothA2DPOutput
+{
+public:
   virtual bool begin() = 0;
   virtual size_t write(const uint8_t *data, size_t len) = 0;
   virtual void end() = 0;
@@ -66,8 +67,9 @@ class BluetoothA2DPOutput {
  * @author Phil Schatzmann
  * @copyright Apache License Version 2
  */
-class BluetoothA2DPOutputAudioTools : public BluetoothA2DPOutput {
- public:
+class BluetoothA2DPOutputAudioTools : public BluetoothA2DPOutput
+{
+public:
   BluetoothA2DPOutputAudioTools() = default;
   bool begin() override;
   size_t write(const uint8_t *data, size_t len) override;
@@ -75,24 +77,26 @@ class BluetoothA2DPOutputAudioTools : public BluetoothA2DPOutput {
   void set_sample_rate(int rate) override;
   void set_output_active(bool active) override;
 
-  operator bool() { 
+  operator bool()
+  {
 #if A2DP_I2S_AUDIOTOOLS || defined(ARDUINO)
-    return p_print != nullptr; 
+    return p_print != nullptr;
 #else
     return false;
 #endif
   }
 
-
 #if A2DP_I2S_AUDIOTOOLS
   /// Output AudioStream using AudioTools library
-  void set_output(audio_tools::AudioOutput &output) {
+  void set_output(audio_tools::AudioOutput &output)
+  {
     p_print = &output;
     p_audio_print = &output;
   }
 
   /// Output AudioStream using AudioTools library
-  void set_output(audio_tools::AudioStream &output) {
+  void set_output(audio_tools::AudioStream &output)
+  {
     static audio_tools::AdapterAudioStreamToAudioOutput adapter(output);
     adapter.setStream(output);
     p_print = &output;
@@ -105,7 +109,7 @@ class BluetoothA2DPOutputAudioTools : public BluetoothA2DPOutput {
   void set_output(Print &output) { p_print = &output; }
 #endif
 
- protected:
+protected:
 #if defined(ARDUINO) || A2DP_I2S_AUDIOTOOLS
   Print *p_print = nullptr;
 #endif
@@ -123,39 +127,42 @@ class BluetoothA2DPOutputAudioTools : public BluetoothA2DPOutput {
  * @copyright Apache License Version 2
  */
 
-class BluetoothA2DPOutputPrint : public BluetoothA2DPOutput {
- public:
+class BluetoothA2DPOutputPrint : public BluetoothA2DPOutput
+{
+public:
   BluetoothA2DPOutputPrint() = default;
-  bool begin() { return true;};
-  size_t write(const uint8_t *data, size_t len) override { 
-    if (p_print==nullptr) return 0;
+  bool begin() { return true; };
+  size_t write(const uint8_t *data, size_t len) override
+  {
+    if (p_print == nullptr)
+      return 0;
     return p_print->write(data, len);
   }
   void end() override {}
   void set_sample_rate(int rate) override {};
   void set_output_active(bool active) override {};
 
-  operator bool() { 
-    return p_print != nullptr; 
+  operator bool()
+  {
+    return p_print != nullptr;
   }
 
   /// Output to Arduino Print
   void set_output(Print &output) { p_print = &output; }
 
- protected:
+protected:
   Print *p_print = nullptr;
-
 };
 #endif
-
 
 /**
  * @brief Legacy I2S Output Class
  * @author Phil Schatzmann
  * @copyright Apache License Version 2
  */
-class BluetoothA2DPOutputLegacy : public BluetoothA2DPOutput {
- public:
+class BluetoothA2DPOutputLegacy : public BluetoothA2DPOutput
+{
+public:
   BluetoothA2DPOutputLegacy();
   bool begin() override;
   size_t write(const uint8_t *data, size_t len) override;
@@ -165,20 +172,23 @@ class BluetoothA2DPOutputLegacy : public BluetoothA2DPOutput {
 
 #if A2DP_LEGACY_I2S_SUPPORT
   /// Define the pins (Legacy I2S: OBSOLETE!)
-  virtual void set_pin_config(i2s_pin_config_t pin_config) {
+  virtual void set_pin_config(i2s_pin_config_t pin_config)
+  {
     this->pin_config = pin_config;
   }
   /// Define an alternative i2s port other then 0 (Legacy I2S: OBSOLETE!)
   virtual void set_i2s_port(i2s_port_t i2s_num) { i2s_port = i2s_num; }
 
   /// Define the i2s configuration (Legacy I2S: OBSOLETE!)
-  virtual void set_i2s_config(i2s_config_t i2s_config) {
+  virtual void set_i2s_config(i2s_config_t i2s_config)
+  {
     this->i2s_config = i2s_config;
   }
 
   /// Defines the bits per sample for output (if > 16 output will be expanded)
   /// (Legacy I2S: OBSOLETE!)
-  virtual void set_bits_per_sample(int bps) {
+  virtual void set_bits_per_sample(int bps)
+  {
     i2s_config.bits_per_sample = (i2s_bits_per_sample_t)bps;
   }
 
@@ -186,7 +196,7 @@ class BluetoothA2DPOutputLegacy : public BluetoothA2DPOutput {
   virtual esp_err_t i2s_mclk_pin_select(const uint8_t pin);
 #endif
 
- protected:
+protected:
   i2s_config_t i2s_config;
   i2s_pin_config_t pin_config;
   i2s_channel_t i2s_channels = I2S_CHANNEL_STEREO;
@@ -200,10 +210,12 @@ class BluetoothA2DPOutputLegacy : public BluetoothA2DPOutput {
  * @author Phil Schatzmann
  * @copyright Apache License Version 2
  */
-class BluetoothA2DPOutputDefault : public BluetoothA2DPOutput {
- public:
+class BluetoothA2DPOutputDefault : public BluetoothA2DPOutput
+{
+public:
   BluetoothA2DPOutputDefault() = default;
-  bool begin() {
+  bool begin()
+  {
     bool rc = false;
     if (out_tools)
       rc = out_tools.begin();
@@ -211,8 +223,9 @@ class BluetoothA2DPOutputDefault : public BluetoothA2DPOutput {
       rc = out_legacy.begin();
     return rc;
   }
-  
-  size_t write(const uint8_t *data, size_t len) {
+
+  size_t write(const uint8_t *data, size_t len)
+  {
     size_t result = 0;
     if (out_tools)
       result = out_tools.write(data, len);
@@ -220,22 +233,25 @@ class BluetoothA2DPOutputDefault : public BluetoothA2DPOutput {
       result = out_legacy.write(data, len);
     return result;
   }
-  
-  void end() override {
+
+  void end() override
+  {
     if (out_tools)
       out_tools.end();
     else
       out_legacy.end();
   }
-  
-  void set_sample_rate(int rate) override {
+
+  void set_sample_rate(int rate) override
+  {
     if (out_tools)
       out_tools.set_sample_rate(rate);
     else
       out_legacy.set_sample_rate(rate);
   }
 
-  void set_output_active(bool active) override {
+  void set_output_active(bool active) override
+  {
     if (out_tools)
       out_tools.set_output_active(active);
     else
@@ -244,7 +260,7 @@ class BluetoothA2DPOutputDefault : public BluetoothA2DPOutput {
 
 #if A2DP_I2S_AUDIOTOOLS
   /// Output AudioStream using AudioTools library
-  void set_output(audio_tools::AudioOutput &output) override  { out_tools.set_output(output); }
+  void set_output(audio_tools::AudioOutput &output) override { out_tools.set_output(output); }
   /// Output AudioStream using AudioTools library
   void set_output(audio_tools::AudioStream &output) override { out_tools.set_output(output); }
 #endif
@@ -256,32 +272,37 @@ class BluetoothA2DPOutputDefault : public BluetoothA2DPOutput {
 
 #if A2DP_LEGACY_I2S_SUPPORT
   /// Define the pins (Legacy I2S: OBSOLETE!)
-  virtual void set_pin_config(i2s_pin_config_t pin_config) override {
+  virtual void set_pin_config(i2s_pin_config_t pin_config) override
+  {
     out_legacy.set_pin_config(pin_config);
   }
   /// Define an alternative i2s port other then 0 (Legacy I2S: OBSOLETE!)
-  virtual void set_i2s_port(i2s_port_t i2s_num) override {
+  virtual void set_i2s_port(i2s_port_t i2s_num) override
+  {
     out_legacy.set_i2s_port(i2s_num);
   }
 
   /// Define the i2s configuration (Legacy I2S: OBSOLETE!)
-  virtual void set_i2s_config(i2s_config_t i2s_config) override {
+  virtual void set_i2s_config(i2s_config_t i2s_config) override
+  {
     out_legacy.set_i2s_config(i2s_config);
   }
 
   /// Defines the bits per sample for output (if > 16 output will be expanded)
   /// (Legacy I2S: OBSOLETE!)
-  virtual void set_bits_per_sample(int bps) override {
+  virtual void set_bits_per_sample(int bps) override
+  {
     out_legacy.set_bits_per_sample(bps);
   }
 
 #if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(5, 1, 1)
-  virtual esp_err_t i2s_mclk_pin_select(const uint8_t pin) override {
+  virtual esp_err_t i2s_mclk_pin_select(const uint8_t pin) override
+  {
     return out_legacy.i2s_mclk_pin_select(pin);
   }
 #endif
-#endif  // A2DP_LEGACY_I2S_SUPPORT
- protected:
+#endif // A2DP_LEGACY_I2S_SUPPORT
+protected:
   BluetoothA2DPOutputAudioTools out_tools;
   BluetoothA2DPOutputLegacy out_legacy;
 };

@@ -1,177 +1,199 @@
 #pragma once
-#include "AudioTools/CoreAudio/AudioHttp/AbstractURLStream.h"
-#include "AudioTools/CoreAudio/AudioMetaData/MetaDataICY.h"
-#include "AudioToolsConfig.h"
+#include "src/AudioTools/CoreAudio/AudioHttp/AbstractURLStream.h"
+#include "src/AudioTools/CoreAudio/AudioMetaData/MetaDataICY.h"
+#include "src/AudioToolsConfig.h"
 
-namespace audio_tools {
+namespace audio_tools
+{
 
-/**
- * @brief Icecast/Shoutcast Audio Stream which splits the data into metadata and
- * audio data. The Audio data is provided via the regular stream functions. The
- * metadata is handled with the help of the MetaDataICY state machine and
- * provided via a callback method.
- *
- * This is basically just a URLStream with the metadata turned on.
- *
- * If you run into performance issues, check if the data is provided chunked.
- * In this chase you can check if setting the protocol to "HTTP/1.0" improves
- * the situation.
- *
- * @ingroup http
- * @author Phil Schatzmann
- * @copyright GPLv3
- */
+  /**
+   * @brief Icecast/Shoutcast Audio Stream which splits the data into metadata and
+   * audio data. The Audio data is provided via the regular stream functions. The
+   * metadata is handled with the help of the MetaDataICY state machine and
+   * provided via a callback method.
+   *
+   * This is basically just a URLStream with the metadata turned on.
+   *
+   * If you run into performance issues, check if the data is provided chunked.
+   * In this chase you can check if setting the protocol to "HTTP/1.0" improves
+   * the situation.
+   *
+   * @ingroup http
+   * @author Phil Schatzmann
+   * @copyright GPLv3
+   */
 
-template <class T>
-class ICYStreamT : public AbstractURLStream {
- public:
-  ICYStreamT(int readBufferSize = DEFAULT_BUFFER_SIZE) {
-    TRACEI();
-    setReadBufferSize(readBufferSize);
-  }
-
-  /// Default constructor
-  ICYStreamT(const char* ssid, const char* password,
-             int readBufferSize = DEFAULT_BUFFER_SIZE)
-      : ICYStreamT(readBufferSize) {
-    TRACEI();
-    setSSID(ssid);
-    setPassword(password);
-  }
-
-  ICYStreamT(Client& clientPar, int readBufferSize = DEFAULT_BUFFER_SIZE)
-      : ICYStreamT(readBufferSize) {
-    TRACEI();
-    setClient(clientPar);
-  }
-
-  /// Defines the meta data callback function
-  virtual bool setMetadataCallback(void (*fn)(MetaDataType info,
-                                              const char* str,
-                                              int len)) override {
-    TRACED();
-    callback = fn;
-    icy.setCallback(fn);
-    return true;
-  }
-
-  // Icy http get request to the indicated url
-  virtual bool begin(const char* urlStr, const char* acceptMime = nullptr,
-                     MethodID action = GET, const char* reqMime = "",
-                     const char* reqData = "") override {
-    TRACED();
-    // accept metadata
-    addRequestHeader("Icy-MetaData", "1");
-    bool result = url.begin(urlStr, acceptMime, action, reqMime, reqData);
-
-    if (result) {
-      // setup icy
-      ICYUrlSetup icySetup;
-      int iceMetaint = icySetup.setup(*this);
-      // callbacks from http request
-      icySetup.executeCallback(callback);
-      icy.setIcyMetaInt(iceMetaint);
-      icy.begin();
-
-      if (!icy.hasMetaData()) {
-        LOGW("url does not provide metadata");
-      }
+  template <class T>
+  class ICYStreamT : public AbstractURLStream
+  {
+  public:
+    ICYStreamT(int readBufferSize = DEFAULT_BUFFER_SIZE)
+    {
+      TRACEI();
+      setReadBufferSize(readBufferSize);
     }
-    return result;
-  }
 
-  /// Ends the processing
-  virtual void end() override {
-    TRACED();
-    url.end();
-    icy.end();
-  }
+    /// Default constructor
+    ICYStreamT(const char *ssid, const char *password,
+               int readBufferSize = DEFAULT_BUFFER_SIZE)
+        : ICYStreamT(readBufferSize)
+    {
+      TRACEI();
+      setSSID(ssid);
+      setPassword(password);
+    }
 
-  /// provides the available method from the URLStream
-  virtual int available() override { return url.available(); }
+    ICYStreamT(Client &clientPar, int readBufferSize = DEFAULT_BUFFER_SIZE)
+        : ICYStreamT(readBufferSize)
+    {
+      TRACEI();
+      setClient(clientPar);
+    }
 
-  /// reads the audio bytes
-  virtual size_t readBytes(uint8_t* data, size_t len) override {
-    size_t result = 0;
-    if (icy.hasMetaData()) {
-      // get data
-      int read = url.readBytes(data, len);
-      // remove metadata from data
-      int pos = 0;
-      for (int j = 0; j < read; j++) {
-        icy.processChar(data[j]);
-        if (icy.isData()) {
-          data[pos++] = data[j];
+    /// Defines the meta data callback function
+    virtual bool setMetadataCallback(void (*fn)(MetaDataType info,
+                                                const char *str,
+                                                int len)) override
+    {
+      TRACED();
+      callback = fn;
+      icy.setCallback(fn);
+      return true;
+    }
+
+    // Icy http get request to the indicated url
+    virtual bool begin(const char *urlStr, const char *acceptMime = nullptr,
+                       MethodID action = GET, const char *reqMime = "",
+                       const char *reqData = "") override
+    {
+      TRACED();
+      // accept metadata
+      addRequestHeader("Icy-MetaData", "1");
+      bool result = url.begin(urlStr, acceptMime, action, reqMime, reqData);
+
+      if (result)
+      {
+        // setup icy
+        ICYUrlSetup icySetup;
+        int iceMetaint = icySetup.setup(*this);
+        // callbacks from http request
+        icySetup.executeCallback(callback);
+        icy.setIcyMetaInt(iceMetaint);
+        icy.begin();
+
+        if (!icy.hasMetaData())
+        {
+          LOGW("url does not provide metadata");
         }
       }
-      result = pos;
-    } else {
-      // fast access if there is no metadata
-      result = url.readBytes(data, len);
+      return result;
     }
-    LOGD("%s: %zu -> %zu", LOG_METHOD, len, result);
-    return result;
-  }
 
-  // Read character and processes using the MetaDataICY state engine
-  virtual int read() override {
-    int ch = -1;
+    /// Ends the processing
+    virtual void end() override
+    {
+      TRACED();
+      url.end();
+      icy.end();
+    }
 
-    // get next data byte
-    do {
-      ch = url.read();
-      if (ch == -1) {
-        break;
+    /// provides the available method from the URLStream
+    virtual int available() override { return url.available(); }
+
+    /// reads the audio bytes
+    virtual size_t readBytes(uint8_t *data, size_t len) override
+    {
+      size_t result = 0;
+      if (icy.hasMetaData())
+      {
+        // get data
+        int read = url.readBytes(data, len);
+        // remove metadata from data
+        int pos = 0;
+        for (int j = 0; j < read; j++)
+        {
+          icy.processChar(data[j]);
+          if (icy.isData())
+          {
+            data[pos++] = data[j];
+          }
+        }
+        result = pos;
       }
+      else
+      {
+        // fast access if there is no metadata
+        result = url.readBytes(data, len);
+      }
+      LOGD("%s: %zu -> %zu", LOG_METHOD, len, result);
+      return result;
+    }
 
-      icy.processChar(ch);
-    } while (!icy.isData());
-    return ch;
-  }
+    // Read character and processes using the MetaDataICY state engine
+    virtual int read() override
+    {
+      int ch = -1;
 
-  operator bool() { return url; }
+      // get next data byte
+      do
+      {
+        ch = url.read();
+        if (ch == -1)
+        {
+          break;
+        }
 
-  void setReadBufferSize(int readBufferSize) {
-    url.setReadBufferSize(readBufferSize);
-  }
+        icy.processChar(ch);
+      } while (!icy.isData());
+      return ch;
+    }
 
-  /// Sets the ssid that will be used for logging in (when calling begin)
-  void setSSID(const char* ssid) override { url.setSSID(ssid); }
+    operator bool() { return url; }
 
-  /// Sets the password that will be used for logging in (when calling begin)
-  void setPassword(const char* password) override { url.setPassword(password); }
+    void setReadBufferSize(int readBufferSize)
+    {
+      url.setReadBufferSize(readBufferSize);
+    }
 
-  /// if set to true, it activates the power save mode which comes at the cost
-  /// of performance! - By default this is deactivated. ESP32 Only!
-  void setPowerSave(bool active) { url.setPowerSave(active); }
+    /// Sets the ssid that will be used for logging in (when calling begin)
+    void setSSID(const char *ssid) override { url.setSSID(ssid); }
 
-  /// Define the Root PEM Certificate for SSL:
-  void setCACert(const char* cert) { url.setCACert(cert); }
-  /// Adds/Updates a request header
-  void addRequestHeader(const char* key, const char* value) override {
-    url.addRequestHeader(key, value);
-  }
-  /// Provides reply header info
-  const char* getReplyHeader(const char* key) override {
-    return url.getReplyHeader(key);
-  }
+    /// Sets the password that will be used for logging in (when calling begin)
+    void setPassword(const char *password) override { url.setPassword(password); }
 
-  /// provides access to the HttpRequest
-  virtual HttpRequest& httpRequest() override { return url.httpRequest(); }
+    /// if set to true, it activates the power save mode which comes at the cost
+    /// of performance! - By default this is deactivated. ESP32 Only!
+    void setPowerSave(bool active) { url.setPowerSave(active); }
 
-  /// (Re-)defines the client
-  void setClient(Client& client) override { url.setClient(client); }
+    /// Define the Root PEM Certificate for SSL:
+    void setCACert(const char *cert) { url.setCACert(cert); }
+    /// Adds/Updates a request header
+    void addRequestHeader(const char *key, const char *value) override
+    {
+      url.addRequestHeader(key, value);
+    }
+    /// Provides reply header info
+    const char *getReplyHeader(const char *key) override
+    {
+      return url.getReplyHeader(key);
+    }
 
-  void setConnectionClose(bool flag) override { url.setConnectionClose(flag); }
-  const char* urlStr() override { return url.urlStr(); }
-  size_t totalRead() override { return url.totalRead(); };
-  int contentLength() override { return url.contentLength(); };
-  bool waitForData(int timeout) override { return url.waitForData(timeout); }
+    /// provides access to the HttpRequest
+    virtual HttpRequest &httpRequest() override { return url.httpRequest(); }
 
- protected:
-  T url;
-  MetaDataICY icy;  // icy state machine
-  void (*callback)(MetaDataType info, const char* str, int len) = nullptr;
-};
+    /// (Re-)defines the client
+    void setClient(Client &client) override { url.setClient(client); }
 
-}  // namespace audio_tools
+    void setConnectionClose(bool flag) override { url.setConnectionClose(flag); }
+    const char *urlStr() override { return url.urlStr(); }
+    size_t totalRead() override { return url.totalRead(); };
+    int contentLength() override { return url.contentLength(); };
+    bool waitForData(int timeout) override { return url.waitForData(timeout); }
+
+  protected:
+    T url;
+    MetaDataICY icy; // icy state machine
+    void (*callback)(MetaDataType info, const char *str, int len) = nullptr;
+  };
+
+} // namespace audio_tools

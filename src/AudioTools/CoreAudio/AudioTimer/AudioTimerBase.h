@@ -1,7 +1,7 @@
 #pragma once
-#include "AudioToolsConfig.h"
+#include "src/AudioToolsConfig.h"
 #ifdef USE_TIMER
-#include "AudioTools/CoreAudio/AudioTypes.h"
+#include "src/AudioTools/CoreAudio/AudioTypes.h"
 
 /**
  * @defgroup timer Timer
@@ -9,41 +9,45 @@
  * @brief Timer
  */
 
-namespace audio_tools {
+namespace audio_tools
+{
 
-typedef void (*repeating_timer_callback_t)(void* obj);
+  typedef void (*repeating_timer_callback_t)(void *obj);
 
-enum TimerFunction {
-  DirectTimerCallback,
-  TimerCallbackInThread,
-  SimpleThreadLoop
-};
+  enum TimerFunction
+  {
+    DirectTimerCallback,
+    TimerCallbackInThread,
+    SimpleThreadLoop
+  };
 
-class TimerAlarmRepeatingDriverBase {
- public:
-  virtual ~TimerAlarmRepeatingDriverBase() { end(); }
+  class TimerAlarmRepeatingDriverBase
+  {
+  public:
+    virtual ~TimerAlarmRepeatingDriverBase() { end(); }
 
-  virtual bool begin(repeating_timer_callback_t callback_f, uint32_t time,
-                     TimeUnit unit = MS) = 0;
-  virtual bool end() { return false; };
+    virtual bool begin(repeating_timer_callback_t callback_f, uint32_t time,
+                       TimeUnit unit = MS) = 0;
+    virtual bool end() { return false; };
 
-  void setCallbackParameter(void* obj) { object = obj; }
+    void setCallbackParameter(void *obj) { object = obj; }
 
-  void* callbackParameter() { return object; }
+    void *callbackParameter() { return object; }
 
-  virtual void setTimer(int timer) {}
-  virtual void setTimerFunction(TimerFunction function = DirectTimerCallback) {}
-  /// @brief Not used
-  virtual void setIsSave(bool is_save) {}
+    virtual void setTimer(int timer) {}
+    virtual void setTimerFunction(TimerFunction function = DirectTimerCallback) {}
+    /// @brief Not used
+    virtual void setIsSave(bool is_save) {}
 
- protected:
-  void* object = nullptr;
+  protected:
+    void *object = nullptr;
 
-  const char* toString(TimeUnit unit){
-    return TimeUnitStr[(int)unit];
-  }
-};
+    const char *toString(TimeUnit unit)
+    {
+      return TimeUnitStr[(int)unit];
+    }
+  };
 
-}  // namespace audio_tools
+} // namespace audio_tools
 
 #endif

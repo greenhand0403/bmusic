@@ -1,40 +1,44 @@
 #pragma once
 
 #ifdef ESP8266
-#include "AudioTools/CoreAudio/AudioTimer/AudioTimerBase.h"
+#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerBase.h"
 #include "Ticker.h"
 
-namespace audio_tools {
+namespace audio_tools
+{
 
-typedef void (*repeating_timer_callback_t)(void* obj);
+  typedef void (*repeating_timer_callback_t)(void *obj);
 
-class TimerAlarmRepeatingDriverESP8266;
-
-/**
- * @brief Repeating Timer functions for repeated execution: Plaease use the
- * typedef TimerAlarmRepeating
- * @ingroup platform
- * @author Phil Schatzmann
- * @copyright GPLv3
- *
- */
-class TimerAlarmRepeatingDriverESP8266 : public TimerAlarmRepeatingDriverBase {
- public:
-  /**
-   * We can not do any I2C calls in the interrupt handler so we need to do this
-   * in a separate task
-   */
-  static void complexHandler(void* param) {}
+  class TimerAlarmRepeatingDriverESP8266;
 
   /**
-   * Starts the alarm timer
+   * @brief Repeating Timer functions for repeated execution: Plaease use the
+   * typedef TimerAlarmRepeating
+   * @ingroup platform
+   * @author Phil Schatzmann
+   * @copyright GPLv3
+   *
    */
-  bool begin(repeating_timer_callback_t callback_f, uint32_t time,
-             TimeUnit unit = MS) override {
-    uint32_t timeUs;
+  class TimerAlarmRepeatingDriverESP8266 : public TimerAlarmRepeatingDriverBase
+  {
+  public:
+    /**
+     * We can not do any I2C calls in the interrupt handler so we need to do this
+     * in a separate task
+     */
+    static void complexHandler(void *param) {}
 
-    // we determine the time in microseconds
-    switch (unit) {
+    /**
+     * Starts the alarm timer
+     */
+    bool begin(repeating_timer_callback_t callback_f, uint32_t time,
+               TimeUnit unit = MS) override
+    {
+      uint32_t timeUs;
+
+      // we determine the time in microseconds
+      switch (unit)
+      {
       case MS:
         timeUs = time / 1000;
         break;
@@ -45,27 +49,28 @@ class TimerAlarmRepeatingDriverESP8266 : public TimerAlarmRepeatingDriverBase {
         // convert hz to time in us
         timeUs = AudioTime::toTimeUs(time);
         break;
+      }
+
+      ticker.attach_ms(timeUs / 1000, callback_f, (void *)this);
+
+      return true;
     }
 
-    ticker.attach_ms(timeUs / 1000, callback_f, (void*)this);
+    // ends the timer and if necessary the task
+    bool end() override
+    {
+      ticker.detach();
+      return true;
+    }
 
-    return true;
-  }
+  protected:
+    void (*current_timer_callback)();
+    Ticker ticker;
+  };
 
-  // ends the timer and if necessary the task
-  bool end() override {
-    ticker.detach();
-    return true;
-  }
+  /// @brief  use TimerAlarmRepeating!  @ingroup timer_esp8266
+  using TimerAlarmRepeatingDriver = TimerAlarmRepeatingDriverESP8266;
 
- protected:
-  void (*current_timer_callback)();
-  Ticker ticker;
-};
-
-/// @brief  use TimerAlarmRepeating!  @ingroup timer_esp8266
-using TimerAlarmRepeatingDriver = TimerAlarmRepeatingDriverESP8266;
-
-}  // namespace audio_tools
+} // namespace audio_tools
 
 #endif

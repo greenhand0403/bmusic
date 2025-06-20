@@ -1,3 +1,3 @@
 #pragma once
 
-#include "AudioTools/CoreAudio/AudioAnalog/AnalogAudioStream.h"
+#include "src/AudioTools/CoreAudio/AudioAnalog/AnalogAudioStream.h"

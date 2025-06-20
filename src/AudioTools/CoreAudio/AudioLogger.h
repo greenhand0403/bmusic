@@ -1,7 +1,7 @@
 #pragma once
-#include "AudioToolsConfig.h"
+#include "src/AudioToolsConfig.h"
 #if defined(USE_IDF_LOGGER)
-#  include "AudioTools/CoreAudio/AudioLoggerIDF.h"
+#include "src/AudioTools/CoreAudio/AudioLoggerIDF.h"
 #else
-#  include "AudioTools/CoreAudio/AudioLoggerSTD.h"
+#include "src/AudioTools/CoreAudio/AudioLoggerSTD.h"
 #endif

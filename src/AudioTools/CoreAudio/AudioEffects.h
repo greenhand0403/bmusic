@@ -1,5 +1,5 @@
 #pragma once
 
-#include "AudioTools/CoreAudio/AudioEffects/SoundGenerator.h"
-#include "AudioTools/CoreAudio/AudioEffects/AudioEffects.h"
-#include "AudioTools/CoreAudio/AudioEffects/PitchShift.h"
+#include "src/AudioTools/CoreAudio/AudioEffects/SoundGenerator.h"
+#include "src/AudioTools/CoreAudio/AudioEffects/AudioEffects.h"
+#include "src/AudioTools/CoreAudio/AudioEffects/PitchShift.h"
