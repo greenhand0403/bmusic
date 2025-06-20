@@ -9,8 +9,8 @@
  *
  */
 #pragma once
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "../../AudioToolsConfig.h"
+#include "AudioCodecsBase.h"
 #include "openaptx.h"
 
 namespace audio_tools

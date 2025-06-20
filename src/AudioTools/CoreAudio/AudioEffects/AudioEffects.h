@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../../CoreAudio/AudioBasic/Collections.h"
+#include "../../CoreAudio/AudioStreams.h"
 #include "SoundGenerator.h"
 #include "AudioEffect.h"
 #if defined(USE_VARIANTS) && __cplusplus >= 201703L

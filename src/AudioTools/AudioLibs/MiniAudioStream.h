@@ -5,7 +5,7 @@
  * @copyright GPLv3
  */
 
-#include "src/AudioTools.h"
+#include "../../AudioTools.h"
 #include <mutex>
 
 #define MINIAUDIO_IMPLEMENTATION

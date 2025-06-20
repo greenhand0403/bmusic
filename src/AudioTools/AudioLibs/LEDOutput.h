@@ -1,8 +1,8 @@
 #pragma once
 #include <FastLED.h>
 
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/Vector.h"
-#include "src/AudioTools/AudioLibs/AudioFFT.h"
+#include "../CoreAudio/AudioBasic/Collections/Vector.h"
+#include "../AudioLibs/AudioFFT.h"
 #include "FFTDisplay.h"
 
 namespace audio_tools

@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "AudioCodecsBase.h"
 #include "g722_codec.h"
 
 // size in bytes

@@ -1,9 +1,9 @@
 
 #pragma once
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #if defined(USE_PWM) && defined(__AVR__)
-#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioBase.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerAVR.h"
+#include "../../CoreAudio/AudioPWM/PWMAudioBase.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerAVR.h"
 
 namespace audio_tools
 {

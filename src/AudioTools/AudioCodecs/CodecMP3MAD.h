@@ -5,7 +5,7 @@
 #define LOGGING_ACTIVE true
 
 #include "Stream.h"
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "AudioCodecsBase.h"
 #include "MP3DecoderMAD.h"
 
 namespace audio_tools

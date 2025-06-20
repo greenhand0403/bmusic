@@ -1,8 +1,8 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioIO.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioIO.h"
+#include "../CoreAudio/AudioOutput.h"
+#include "../CoreAudio/AudioStreams.h"
 
 namespace audio_tools
 {

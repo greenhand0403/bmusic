@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioStreams.h"
 #include "PDM.h"
 
 namespace audio_tools

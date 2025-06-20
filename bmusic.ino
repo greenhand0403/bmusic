@@ -6,7 +6,7 @@ BluetoothA2DPSink a2dp_sink(out);
 
 void setup()
 {
-     a2dp_sink.start("ESP32BLEDAC");
+     a2dp_sink.start("ESP32BLE--DAC");
 }
 
 void loop()

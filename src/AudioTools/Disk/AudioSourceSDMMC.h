@@ -1,10 +1,10 @@
 #pragma once
 
-#include "src/AudioLogger.h"
-#include "src/AudioTools/Disk/AudioSource.h"
+#include "../../../AudioLogger.h"
+#include "AudioSource.h"
 #include "FS.h"
 #include "SD_MMC.h"
-#include "src/AudioTools/Disk/SDDirect.h"
+#include "../Disk/SDDirect.h"
 
 namespace audio_tools
 {

@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/Vector.h"
-#include "src/AudioTools/Disk/VFS.h"
+#include "../CoreAudio/AudioBasic/Collections/Vector.h"
+#include "VFS.h"
 
 namespace audio_tools
 {

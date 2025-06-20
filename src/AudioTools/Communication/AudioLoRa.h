@@ -1,7 +1,7 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/Buffers.h"
-#include "src/AudioTools/CoreAudio/BaseStream.h"
+#include "../CoreAudio/Buffers.h"
+#include "../CoreAudio/BaseStream.h"
 #include "LoRa.h"
 
 // define the default pins used by the transceiver module

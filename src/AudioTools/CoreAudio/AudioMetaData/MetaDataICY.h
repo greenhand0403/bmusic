@@ -1,9 +1,9 @@
 #pragma once
 #include <ctype.h> //isascii
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #include "AbstractMetaData.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/AbstractURLStream.h"
+#include "../../CoreAudio/AudioBasic/StrView.h"
+#include "../../CoreAudio/AudioHttp/AbstractURLStream.h"
 
 namespace audio_tools
 {

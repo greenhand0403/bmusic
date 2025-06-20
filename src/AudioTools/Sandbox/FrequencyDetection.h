@@ -1,4 +1,4 @@
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioStreams.h"
 
 namespace audio_tools
 {

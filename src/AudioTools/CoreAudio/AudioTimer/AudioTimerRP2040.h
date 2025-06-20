@@ -5,7 +5,7 @@
 
 #include <functional>
 
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerBase.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerBase.h"
 #include "hardware/timer.h"
 #include "pico/time.h"
 

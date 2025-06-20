@@ -1,9 +1,9 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #if defined(USE_CONCURRENCY)
-#include "src/AudioTools/AudioLibs/Concurrency.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/AbstractURLStream.h"
-#include "src/AudioTools/CoreAudio/BaseStream.h"
+#include "../../AudioLibs/Concurrency.h"
+#include "../../CoreAudio/AudioHttp/AbstractURLStream.h"
+#include "../../CoreAudio/BaseStream.h"
 
 #ifndef URL_STREAM_CORE
 #define URL_STREAM_CORE 0

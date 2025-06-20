@@ -1,9 +1,9 @@
 
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/VolumeControl.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioOutput.h"
+#include "../CoreAudio/VolumeControl.h"
+#include "../CoreAudio/AudioTypes.h"
 
 namespace audio_tools
 {
@@ -239,7 +239,7 @@ namespace audio_tools
                     volume_values[channel] = volume_value;
 #if PREFER_FIXEDPOINT
                     // convert float to fixed point 2.6
-                    // Fixedpoint-Math from https://github.com/earlephilhower/ESP8266Audio/blob/0abcf71012f6128d52a6bcd155ed1404d6cc6dcd/src/AudioOutput.h#L67
+                    // Fixedpoint-Math from https://github.com/earlephilhower/ESP8266Audio/blob/0abcf71012f6128d52a6bcd155ed1404d6cc6dcd/AudioOutput.h#L67
                     if (factor > 4.0)
                         factor = 4.0; // factor can only be >1 if allow_boost == true TODO: should we update volume_values[channel] if factor got clipped to 4.0?
                     uint8_t factorF2P6 = (uint8_t)(factor * (1 << 6));
@@ -397,7 +397,7 @@ namespace audio_tools
         for (size_t j = 0; j < size; j++)
         {
 #if PREFER_FIXEDPOINT
-            int32_t result = (data[j] * factorForChannel(j % info.channels)) >> 6; // Fixedpoint-Math from https://github.com/earlephilhower/ESP8266Audio/blob/0abcf71012f6128d52a6bcd155ed1404d6cc6dcd/src/AudioOutput.h#L67
+            int32_t result = (data[j] * factorForChannel(j % info.channels)) >> 6; // Fixedpoint-Math from https://github.com/earlephilhower/ESP8266Audio/blob/0abcf71012f6128d52a6bcd155ed1404d6cc6dcd/AudioOutput.h#L67
 #else
                 float result = factorForChannel(j % info.channels) * data[j];
 #endif

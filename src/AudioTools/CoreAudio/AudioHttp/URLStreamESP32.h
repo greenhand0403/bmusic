@@ -1,9 +1,9 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioHttp/AbstractURLStream.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/HttpRequest.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/ICYStreamT.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/URLStreamBufferedT.h"
+#include "../../CoreAudio/AudioHttp/AbstractURLStream.h"
+#include "../../CoreAudio/AudioHttp/HttpRequest.h"
+#include "../../CoreAudio/AudioHttp/ICYStreamT.h"
+#include "../../CoreAudio/AudioHttp/URLStreamBufferedT.h"
 #include "esp_http_client.h"
 #include "esp_idf_version.h"
 #include "esp_system.h"

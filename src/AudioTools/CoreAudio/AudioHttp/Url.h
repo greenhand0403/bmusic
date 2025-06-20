@@ -1,7 +1,7 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioBasic/Str.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
+#include "../../CoreAudio/AudioBasic/Str.h"
+#include "../../CoreAudio/AudioLogger.h"
 
 namespace audio_tools
 {

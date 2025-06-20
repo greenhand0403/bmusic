@@ -2,9 +2,9 @@
 #include <AsyncUDP.h>
 #include <WiFi.h>
 
-#include "src/AudioTools/AudioLibs/vban/vban.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/Concurrency/RTOS/BufferRTOS.h"
+#include "vban/vban.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../Concurrency/RTOS/BufferRTOS.h"
 
 namespace audio_tools
 {

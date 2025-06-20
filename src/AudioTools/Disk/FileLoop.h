@@ -1,7 +1,7 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/BaseStream.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
+#include "../CoreAudio/BaseStream.h"
+#include "../CoreAudio/AudioBasic/StrView.h"
 #ifdef ARDUINO
 #include "FS.h"
 #define READTYPE char

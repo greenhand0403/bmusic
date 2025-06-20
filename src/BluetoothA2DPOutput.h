@@ -10,7 +10,7 @@
 #endif
 
 #if A2DP_I2S_AUDIOTOOLS
-#include "src/AudioTools.h"
+#include "AudioTools.h"
 #endif
 
 /**

@@ -1,9 +1,9 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/AudioCodecs/CodecCopy.h"
-#include "src/AudioTools/AudioCodecs/AudioEncoded.h"
-#include "src/AudioTools/AudioCodecs/CodecWAV.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "CodecCopy.h"
+#include "AudioEncoded.h"
+#include "CodecWAV.h"
 
 #if VS1053_EXT
 #include "VS1053Driver.h"

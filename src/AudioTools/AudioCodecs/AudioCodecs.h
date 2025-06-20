@@ -19,12 +19,12 @@
  **/
 
 // codecs that do not require any additional library
-#include "src/AudioTools/AudioCodecs/CodecWAV.h"
-#include "src/AudioTools/AudioCodecs/CodecCopy.h"
-#include "src/AudioTools/AudioCodecs/CodecL8.h"
-#include "src/AudioTools/AudioCodecs/CodecFloat.h"
-#include "src/AudioTools/AudioCodecs/CodecBase64.h"
-#include "src/AudioTools/AudioCodecs/DecoderFromStreaming.h"
-#include "src/AudioTools/AudioCodecs/MultiDecoder.h"
-#include "src/AudioTools/AudioCodecs/CodecMTS.h"
-#include "src/AudioTools/AudioCodecs/CodecADTS.h"
+#include "CodecWAV.h"
+#include "CodecCopy.h"
+#include "CodecL8.h"
+#include "CodecFloat.h"
+#include "CodecBase64.h"
+#include "DecoderFromStreaming.h"
+#include "MultiDecoder.h"
+#include "CodecMTS.h"
+#include "CodecADTS.h"

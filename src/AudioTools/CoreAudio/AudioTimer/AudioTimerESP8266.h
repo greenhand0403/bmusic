@@ -1,7 +1,7 @@
 #pragma once
 
 #ifdef ESP8266
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerBase.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerBase.h"
 #include "Ticker.h"
 
 namespace audio_tools

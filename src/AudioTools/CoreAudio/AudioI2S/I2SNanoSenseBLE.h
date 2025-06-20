@@ -1,13 +1,13 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 
 #if defined(USE_NANO33BLE)
 
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SConfig.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../../CoreAudio/AudioI2S/I2SConfig.h"
+#include "../../CoreAudio/AudioLogger.h"
+#include "../../CoreAudio/AudioTypes.h"
+#include "../../CoreAudio/Buffers.h"
 
 #define IS_I2S_IMPLEMENTED
 

@@ -1,13 +1,13 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioEffects/SoundGenerator.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimer.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioTools/CoreAudio/BaseConverter.h"
-#include "src/AudioTools/CoreAudio/BaseStream.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
-#include "src/AudioToolsConfig.h"
+#include "../CoreAudio/AudioEffects/SoundGenerator.h"
+#include "../CoreAudio/AudioLogger.h"
+#include "../CoreAudio/AudioOutput.h"
+#include "../CoreAudio/AudioTimer/AudioTimer.h"
+#include "../CoreAudio/AudioTypes.h"
+#include "../CoreAudio/BaseConverter.h"
+#include "../CoreAudio/BaseStream.h"
+#include "../CoreAudio/Buffers.h"
+#include "../../AudioToolsConfig.h"
 
 #ifndef IRAM_ATTR
 #define IRAM_ATTR

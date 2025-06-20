@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #include <math.h>
 #ifdef USE_TYPETRAITS
 #include <type_traits>
@@ -120,7 +120,7 @@ namespace audio_tools
 
   /**
    * @brief IIRFilter
-   * Converted from https://github.com/tttapa/Filters/blob/master/src/IIRFilter.h
+   * Converted from https://github.com/tttapa/Filters/blob/master/IIRFilter.h
    * @ingroup filter
    * @author Pieter P tttapa  / pschatzmann
    * @copyright GNU General Public License v3.0
@@ -203,7 +203,7 @@ namespace audio_tools
 
   /**
    * @brief Biquad DF1 Filter.
-   * converted from https://github.com/tttapa/Filters/blob/master/src/BiQuad.h
+   * converted from https://github.com/tttapa/Filters/blob/master/BiQuad.h
    * Use float or double (and not a integer type) as type parameter
    * @ingroup filter
    * @author Pieter P tttapa  / pschatzmann
@@ -263,7 +263,7 @@ namespace audio_tools
   /**
    * @brief Biquad DF2 Filter. When dealing with high-order IIR filters, they can
    * get unstable. To prevent this, BiQuadratic filters (second order) are used.
-   * Converted from https://github.com/tttapa/Filters/blob/master/src/BiQuad.h
+   * Converted from https://github.com/tttapa/Filters/blob/master/BiQuad.h
    * Use float or double (and not a integer type) as type parameter
    * @ingroup filter
    * @author Pieter P tttapa  / pschatzmann
@@ -322,7 +322,7 @@ namespace audio_tools
    * @brief Biquad DF2 Low Pass Filter. When dealing with high-order IIR
    * filters, they can get unstable. To prevent this, BiQuadratic filters (second
    * order) are used. Converted from
-   * https://github.com/tttapa/Filters/blob/master/src/BiQuad.h Use float or
+   * https://github.com/tttapa/Filters/blob/master/BiQuad.h Use float or
    * double (and not a integer type) as type parameter
    * @ingroup filter
    * @author  pschatzmann
@@ -358,7 +358,7 @@ namespace audio_tools
    * @brief Biquad DF2 High Pass Filter. When dealing with high-order IIR
    * filters, they can get unstable. To prevent this, BiQuadratic filters (second
    * order) are used. Converted from
-   * https://github.com/tttapa/Filters/blob/master/src/BiQuad.h Use float or
+   * https://github.com/tttapa/Filters/blob/master/BiQuad.h Use float or
    * double (and not a integer type) as type parameter
    * @ingroup filter
    * @author pschatzmann
@@ -394,7 +394,7 @@ namespace audio_tools
    * @brief Biquad DF2 Band Pass Filter. When dealing with high-order IIR
    * filters, they can get unstable. To prevent this, BiQuadratic filters (second
    * order) are used. Converted from
-   * https://github.com/tttapa/Filters/blob/master/src/BiQuad.h Use float or
+   * https://github.com/tttapa/Filters/blob/master/BiQuad.h Use float or
    * double (and not a integer type) as type parameter
    * @ingroup filter
    * @author  pschatzmann
@@ -430,7 +430,7 @@ namespace audio_tools
    * @brief Biquad DF2 Notch Filter. When dealing with high-order IIR
    * filters, they can get unstable. To prevent this, BiQuadratic filters (second
    * order) are used. Converted from
-   * https://github.com/tttapa/Filters/blob/master/src/BiQuad.h Use float or
+   * https://github.com/tttapa/Filters/blob/master/BiQuad.h Use float or
    * double (and not a integer type) as type parameter
    * @ingroup filter
    * @author  pschatzmann
@@ -467,7 +467,7 @@ namespace audio_tools
    * @brief Biquad DF2 Low Shelf Filter. When dealing with high-order IIR
    * filters, they can get unstable. To prevent this, BiQuadratic filters (second
    * order) are used. Converted from
-   * https://github.com/tttapa/Filters/blob/master/src/BiQuad.h Use float or
+   * https://github.com/tttapa/Filters/blob/master/BiQuad.h Use float or
    * double (and not a integer type) as type parameter
    * @ingroup filter
    * @author  pschatzmann
@@ -512,7 +512,7 @@ namespace audio_tools
    * @brief Biquad DF2 High Shelf Filter. When dealing with high-order IIR
    * filters, they can get unstable. To prevent this, BiQuadratic filters (second
    * order) are used. Converted from
-   * https://github.com/tttapa/Filters/blob/master/src/BiQuad.h Use float or
+   * https://github.com/tttapa/Filters/blob/master/BiQuad.h Use float or
    * double (and not a integer type) as type parameter
    * @ingroup filter
    * @author pschatzmann
@@ -555,7 +555,7 @@ namespace audio_tools
   /**
    * @brief Second Order Filter: Instead of manually cascading BiQuad filters, you
    * can use a Second Order Sections filter (SOS). converted from
-   * https://github.com/tttapa/Filters/blob/master/src/SOSFilter.h Use float or
+   * https://github.com/tttapa/Filters/blob/master/SOSFilter.h Use float or
    * float (and not a integer type) as type parameter
    * @ingroup filter
    * @author Pieter P tttapa  / pschatzmann

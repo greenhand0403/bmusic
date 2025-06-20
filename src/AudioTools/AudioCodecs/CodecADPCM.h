@@ -1,6 +1,6 @@
 #pragma once
 #include "ADPCM.h" // https://github.com/pschatzmann/adpcm
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "AudioCodecsBase.h"
 
 namespace audio_tools
 {

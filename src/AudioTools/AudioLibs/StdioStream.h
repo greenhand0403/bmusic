@@ -1,6 +1,6 @@
 #pragma once
 #include <unistd.h>
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioStreams.h"
 
 namespace audio_tools
 {

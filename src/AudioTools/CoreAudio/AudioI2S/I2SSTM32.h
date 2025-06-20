@@ -1,7 +1,7 @@
 #pragma once
 
 #ifdef STM32
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SConfig.h"
+#include "../../CoreAudio/AudioI2S/I2SConfig.h"
 #include "stm32-i2s.h"
 
 #ifdef STM_I2S_PINS

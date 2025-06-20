@@ -2,7 +2,7 @@
 
 #if defined(ARDUINO_ARCH_SAMD)
 #include <I2S.h>
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SConfig.h"
+#include "../../CoreAudio/AudioI2S/I2SConfig.h"
 
 #define IS_I2S_IMPLEMENTED
 

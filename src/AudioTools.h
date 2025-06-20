@@ -62,17 +62,17 @@
  * @brief Basic Concepts
  */
 
-#include "src/AudioToolsConfig.h"
+#include "AudioToolsConfig.h"
 
 #if AUDIO_INCLUDE_CORE
 
 #ifdef USE_CONCURRENCY
-#include "src/AudioTools/AudioLibs/Concurrency.h"
+#include "AudioTools/AudioLibs/Concurrency.h"
 #endif
 
-#include "src/AudioTools/CoreAudio.h"
-#include "src/AudioTools/AudioCodecs/AudioEncoded.h"
-#include "src/AudioTools/AudioCodecs/AudioCodecs.h"
+#include "AudioTools/CoreAudio.h"
+#include "AudioTools/AudioCodecs/AudioEncoded.h"
+#include "AudioTools/AudioCodecs/AudioCodecs.h"
 
 /**
  * -------------------------------------------------------------------------
@@ -81,7 +81,7 @@
  */
 
 #if defined(ARDUINO) && !defined(IS_DESKTOP)
-#include "src/AudioTools/CoreAudio/AudioEffects/Synthesizer.h"
+#include "AudioTools/CoreAudio/AudioEffects/Synthesizer.h"
 #endif
 
 #endif // AUDIO_INCLUDE_CORE

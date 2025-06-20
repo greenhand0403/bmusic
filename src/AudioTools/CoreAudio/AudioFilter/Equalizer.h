@@ -1,9 +1,9 @@
 #pragma once
 #include <math.h>
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../../../AudioToolsConfig.h"
+#include "../../CoreAudio/AudioOutput.h"
+#include "../../CoreAudio/AudioStreams.h"
 
 /**
  * @defgroup equilizer Equalizer

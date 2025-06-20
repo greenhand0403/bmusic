@@ -4,7 +4,7 @@
  *
  */
 
-#include "src/AudioTools.h"
+#include "../../AudioTools.h"
 #include "portaudio.h"
 
 namespace audio_tools

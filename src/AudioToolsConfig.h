@@ -11,16 +11,16 @@
 #define AUDIOTOOLS_MIOR_VERSION 0
 
 #if defined(IS_MIN_DESKTOP)
-#include "src/AudioTools/AudioLibs/Desktop/NoArduino.h"
-#include "src/AudioTools/AudioLibs/Desktop/Time.h"
-#include "src/AudioTools/AudioLibs/Desktop/Main.h"
+#include "AudioTools/AudioLibs/Desktop/NoArduino.h"
+#include "AudioTools/AudioLibs/Desktop/Time.h"
+#include "AudioTools/AudioLibs/Desktop/Main.h"
 #define USE_STREAM_READ_OVERRIDE
 #ifndef EXIT_ON_STOP
 #define EXIT_ON_STOP
 #endif
 #elif defined(IS_DESKTOP_WITH_TIME_ONLY)
-#include "src/AudioTools/AudioLibs/Desktop/Time.h"
-#include "src/AudioTools/AudioLibs/Desktop/NoArduino.h"
+#include "AudioTools/AudioLibs/Desktop/Time.h"
+#include "AudioTools/AudioLibs/Desktop/NoArduino.h"
 #ifndef EXIT_ON_STOP
 #define EXIT_ON_STOP
 #endif
@@ -45,9 +45,9 @@ typedef WiFiClient WiFiClientSecure;
 #elif defined(ESP32_CMAKE)
 #define ESP32
 #include "esp_idf_version.h"
-#include "src/AudioTools/AudioLibs/Desktop/NoArduino.h"
+#include "AudioTools/AudioLibs/Desktop/NoArduino.h"
 #else
-#include "src/AudioTools/AudioLibs/Desktop/NoArduino.h"
+#include "AudioTools/AudioLibs/Desktop/NoArduino.h"
 #define IS_JUPYTER
 #define USE_STREAM_READ_OVERRIDE
 #endif
@@ -55,7 +55,7 @@ typedef WiFiClient WiFiClientSecure;
 #include <string.h>
 #include <stdint.h>
 #include <assert.h>
-#include "src/AudioTools/CoreAudio/AudioRuntime.h"
+#include "AudioTools/CoreAudio/AudioRuntime.h"
 
 // If you don't want to use all the settings from here you can define your own local config settings in AudioConfigLocal.h
 #if __has_include("AudioConfigLocal.h")
@@ -868,9 +868,9 @@ using WiFiServerSecure = BearSSL::WiFiServerSecure;
 #undef rewind
 
 // select int24 implementation
-#include "src/AudioTools/CoreAudio/AudioBasic/Int24_3bytes_t.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Int24_4bytes_t.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/FloatAudio.h"
+#include "AudioTools/CoreAudio/AudioBasic/Int24_3bytes_t.h"
+#include "AudioTools/CoreAudio/AudioBasic/Int24_4bytes_t.h"
+#include "AudioTools/CoreAudio/AudioBasic/FloatAudio.h"
 
 namespace audio_tools
 {

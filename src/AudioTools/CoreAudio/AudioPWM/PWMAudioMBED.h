@@ -1,8 +1,8 @@
 
 #pragma once
 #if defined(ARDUINO_ARCH_MBED)
-#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioBase.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimer.h"
+#include "../../CoreAudio/AudioPWM/PWMAudioBase.h"
+#include "../../CoreAudio/AudioTimer/AudioTimer.h"
 #include "mbed.h"
 
 namespace audio_tools

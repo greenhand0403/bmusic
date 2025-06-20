@@ -1,5 +1,5 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioFilter/Filter.h"
-#include "src/AudioTools/CoreAudio/AudioFilter/Equalizer.h"
-#include "src/AudioTools/CoreAudio/AudioFilter/MedianFilter.h"
+#include "../CoreAudio/AudioFilter/Filter.h"
+#include "../CoreAudio/AudioFilter/Equalizer.h"
+#include "../CoreAudio/AudioFilter/MedianFilter.h"

@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 
 #define INT24_MAX 0x7FFFFF
 

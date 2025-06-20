@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/BaseStream.h"
+#include "../CoreAudio/BaseStream.h"
 #include "RHGenericDriver.h"
 
 namespace audio_tools

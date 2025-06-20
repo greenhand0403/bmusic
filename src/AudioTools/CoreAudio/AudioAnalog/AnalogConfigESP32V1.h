@@ -1,11 +1,11 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #if defined(USE_ANALOG) && defined(ESP32) &&               \
         ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 0, 0) || \
     defined(DOXYGEN)
 
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
+#include "../../CoreAudio/AudioTypes.h"
 
 #include "esp_adc/adc_cali_scheme.h"
 #include "esp_adc/adc_continuous.h"

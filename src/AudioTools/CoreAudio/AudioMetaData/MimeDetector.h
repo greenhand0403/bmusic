@@ -1,8 +1,8 @@
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/HeaderParserAAC.h"
-#include "src/AudioTools/AudioCodecs/HeaderParserMP3.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
+#include "../../AudioCodecs/HeaderParserAAC.h"
+#include "../../AudioCodecs/HeaderParserMP3.h"
+#include "../../CoreAudio/AudioBasic/StrView.h"
 
 namespace audio_tools
 {

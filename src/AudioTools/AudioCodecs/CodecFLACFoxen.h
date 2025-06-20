@@ -1,7 +1,7 @@
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "AudioCodecsBase.h"
+#include "../CoreAudio/Buffers.h"
 #include "foxen-flac.h"
 
 namespace audio_tools

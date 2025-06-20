@@ -10,7 +10,7 @@
 #define MINIMP3_MAX_SAMPLE_RATE 44100
 #endif
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "AudioCodecsBase.h"
 #include "minimp3.h"
 
 namespace audio_tools

@@ -1,5 +1,5 @@
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../../../AudioToolsConfig.h"
+#include "../CoreAudio/Buffers.h"
 #include <stdbool.h>
 #include <stdint.h>
 

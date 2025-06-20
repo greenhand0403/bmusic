@@ -1,7 +1,7 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/Buffers.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioTools/CoreAudio/BaseConverter.h"
+#include "../CoreAudio/Buffers.h"
+#include "../CoreAudio/AudioTypes.h"
+#include "../CoreAudio/BaseConverter.h"
 
 #ifdef ARDUINO
 #include "Stream.h"

@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
+#include "../../AudioToolsConfig.h"
 #include "Mutex.h"
 
 namespace audio_tools

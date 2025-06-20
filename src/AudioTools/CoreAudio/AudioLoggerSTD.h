@@ -1,15 +1,15 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../AudioToolsConfig.h"
 #if defined(ARDUINO) && !defined(IS_MIN_DESKTOP)
 #include "Print.h"
 #endif
 
-#include "src/AudioTools/Concurrency/LockGuard.h"
+#include "../Concurrency/LockGuard.h"
 #if defined(RP2040)
-#include "src/AudioTools/Concurrency/RP2040/MutexRP2040.h"
+#include "../Concurrency/RP2040/MutexRP2040.h"
 #elif defined(ESP32)
-#include "src/AudioTools/Concurrency/RTOS/MutexRTOS.h"
+#include "../Concurrency/RTOS/MutexRTOS.h"
 #include "esp_log.h"
 #endif
 

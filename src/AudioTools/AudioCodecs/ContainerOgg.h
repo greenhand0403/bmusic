@@ -1,8 +1,8 @@
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
-#include "src/AudioTools/AudioCodecs/CodecOpus.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "AudioCodecsBase.h"
+#include "CodecOpus.h"
+#include "../CoreAudio/Buffers.h"
 #include "oggz/oggz.h"
 
 #define OGG_READ_SIZE (1024)

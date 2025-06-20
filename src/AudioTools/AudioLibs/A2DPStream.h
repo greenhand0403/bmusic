@@ -7,14 +7,14 @@
  */
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../AudioToolsConfig.h"
 
-#include "src/AudioTools.h"
-#include "BluetoothA2DPSink.h"
-#include "BluetoothA2DPSource.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/Concurrency/RTOS/BufferRTOS.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
+#include "../../AudioTools.h"
+#include "../../BluetoothA2DPSink.h"
+#include "../../BluetoothA2DPSource.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../Concurrency/RTOS/BufferRTOS.h"
+#include "../CoreAudio/AudioBasic/StrView.h"
 
 namespace audio_tools
 {

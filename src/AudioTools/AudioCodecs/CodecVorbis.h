@@ -1,9 +1,9 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "../../AudioToolsConfig.h"
+#include "AudioCodecsBase.h"
 #include "vorbis-tremor.h"
 
-// #include "src/AudioTools/AudioCodecs/ContainerOgg.h"
+// #include "ContainerOgg.h"
 // #include "ivorbiscodec.h"
 // #include "ivorbisfile.h"
 

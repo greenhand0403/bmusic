@@ -3,12 +3,12 @@
 #include <SPI.h>
 #include <SdFat.h>
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioLogger.h"
-#include "src/AudioTools/Disk/AudioSource.h"
+#include "../../../AudioToolsConfig.h"
+#include "../../../AudioLogger.h"
+#include "AudioSource.h"
 
 #define USE_SDFAT
-#include "src/AudioTools/Disk/SDIndex.h"
+#include "../Disk/SDIndex.h"
 
 // SD_FAT_TYPE = 0 for SdFat/File as defined in SdFatConfig.h,
 // 1 for FAT16/FAT32, 2 for exFAT, 3 for FAT16/FAT32 and exFAT.

@@ -15,7 +15,7 @@ http://sam.zoy.org/wtfpl/COPYING for more details.
 // #pragma GCC diagnostic ignored "-Wdeprecated-enum-enum-conversion" // commented out for platformio
 
 // We use the DefaultAllocator which supports PSRAM
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/Allocator.h"
+#include "../../CoreAudio/AudioBasic/Collections/Allocator.h"
 #define FFT_CUSTOM_ALLOC audio_tools::DefaultAllocator
 
 #if !defined(ffft_FFTReal_HEADER_INCLUDED)

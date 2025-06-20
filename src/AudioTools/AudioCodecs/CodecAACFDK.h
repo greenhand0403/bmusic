@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "AudioCodecsBase.h"
 #include "AACDecoderFDK.h"
 #include "AACEncoderFDK.h"
 

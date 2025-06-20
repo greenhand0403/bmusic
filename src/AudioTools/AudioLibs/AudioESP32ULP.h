@@ -12,9 +12,9 @@
 #ifndef ESP32
 #error Only the ESP32 supports ULP audio output
 #endif
-#include "src/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
+#include "../../AudioLogger.h"
+#include "../CoreAudio/AudioTypes.h"
+#include "../CoreAudio/AudioOutput.h"
 #include <driver/dac.h>
 #include <driver/rtc_io.h>
 #include <esp32/ulp.h>

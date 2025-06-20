@@ -1,8 +1,8 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/Vector.h"
+#include "../CoreAudio/AudioBasic/Collections/Vector.h"
 #include "JPEGDecoder.h" // https://github.com/Bodmer/JPEGDecoder
 #include "TFT_eSPI.h"    // https://github.com/Bodmer/TFT_eSPI
-#include "Video/Video.h"
+#include "Video.h"
 #include <algorithm> // std::min
 
 namespace audio_tools

@@ -1,10 +1,10 @@
 #pragma once
 #include <string.h>
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Str.h"
-#include "src/AudioTools/AudioCodecs/AudioFormat.h"
-#include "src/AudioTools/Video/Video.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "AudioCodecsBase.h"
+#include "../CoreAudio/AudioBasic/Str.h"
+#include "AudioFormat.h"
+#include "../Video/Video.h"
+#include "../CoreAudio/Buffers.h"
 
 #define LIST_HEADER_SIZE 12
 #define CHUNK_HEADER_SIZE 8

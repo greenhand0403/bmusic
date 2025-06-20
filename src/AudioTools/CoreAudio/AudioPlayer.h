@@ -1,19 +1,19 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Debouncer.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/AudioHttp.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioTools/CoreAudio/BaseConverter.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
-#include "src/AudioTools/CoreAudio/Fade.h"
-#include "src/AudioTools/CoreAudio/StreamCopy.h"
-#include "src/AudioTools/CoreAudio/AudioMetaData/MetaData.h"
-#include "src/AudioTools/CoreAudio/VolumeStream.h"
-#include "src/AudioTools/Disk/AudioSource.h"
-#include "src/AudioTools/AudioCodecs/AudioCodecs.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/AudioBasic/Debouncer.h"
+#include "../CoreAudio/AudioHttp/AudioHttp.h"
+#include "../CoreAudio/AudioLogger.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioTypes.h"
+#include "../CoreAudio/BaseConverter.h"
+#include "../CoreAudio/Buffers.h"
+#include "../CoreAudio/Fade.h"
+#include "../CoreAudio/StreamCopy.h"
+#include "../CoreAudio/AudioMetaData/MetaData.h"
+#include "../CoreAudio/VolumeStream.h"
+#include "../Disk/AudioSource.h"
+#include "../AudioCodecs/AudioCodecs.h"
 
 /**
  * @defgroup player Player

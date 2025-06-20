@@ -10,9 +10,9 @@
  */
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioEncoded.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
-#include "src/AudioTools/CoreAudio/AudioEffects/SoundGenerator.h"
+#include "../AudioCodecs/AudioEncoded.h"
+#include "../CoreAudio/Buffers.h"
+#include "../CoreAudio/AudioEffects/SoundGenerator.h"
 #include <ggwave.h>
 
 #define GGWAVE_DEFAULT_SAMPLE_RATE 48000

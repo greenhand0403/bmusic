@@ -1,9 +1,9 @@
 #pragma once
 
 #include <SPIFFS.h>
-#include "src/AudioLogger.h"
-#include "src/AudioTools/Disk/AudioSource.h"
-#include "src/AudioTools/Disk/SDDirect.h"
+#include "../../../AudioLogger.h"
+#include "AudioSource.h"
+#include "SDDirect.h"
 
 namespace audio_tools
 {

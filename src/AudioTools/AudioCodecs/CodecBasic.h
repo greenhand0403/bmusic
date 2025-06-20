@@ -1,7 +1,7 @@
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
-#include "src/AudioTools/AudioCodecs/CodecG7xx.h"
+#include "AudioCodecsBase.h"
+#include "CodecG7xx.h"
 
 namespace audio_tools
 {

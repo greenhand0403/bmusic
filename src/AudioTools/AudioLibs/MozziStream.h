@@ -1,6 +1,6 @@
 
 
-#include "src/AudioTools.h"
+#include "../../AudioTools.h"
 
 // prevent naming conflict with audiotools
 #define AudioOutput AudioOutputMozzi

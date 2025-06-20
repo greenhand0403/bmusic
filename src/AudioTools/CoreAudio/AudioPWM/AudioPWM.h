@@ -1,14 +1,14 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #if defined(USE_PWM)
 
-#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioESP32.h"
-#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioMBED.h"
-#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioRP2040.h"
-#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioRenesas.h"
-#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioSTM32.h"
+#include "../../CoreAudio/AudioPWM/PWMAudioESP32.h"
+#include "../../CoreAudio/AudioPWM/PWMAudioMBED.h"
+#include "../../CoreAudio/AudioPWM/PWMAudioRP2040.h"
+#include "../../CoreAudio/AudioPWM/PWMAudioRenesas.h"
+#include "../../CoreAudio/AudioPWM/PWMAudioSTM32.h"
 // this is experimental at the moment
-#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioAVR.h"
+#include "../../CoreAudio/AudioPWM/PWMAudioAVR.h"
 
 namespace audio_tools
 {

@@ -1,6 +1,6 @@
 #pragma once
 #include "AudioFilter/Filter.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections.h"
+#include "../CoreAudio/AudioBasic/Collections.h"
 #include "AudioTypes.h"
 
 /**

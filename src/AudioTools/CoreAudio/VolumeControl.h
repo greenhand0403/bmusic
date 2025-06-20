@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
+#include "../CoreAudio/AudioTypes.h"
 
 /**
  * @defgroup volume Volume

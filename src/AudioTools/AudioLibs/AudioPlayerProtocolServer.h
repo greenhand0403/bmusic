@@ -1,7 +1,7 @@
 #pragma once
 #include "AudioPlayerProtocol.h"
-#include "src/AudioTools/CoreAudio/BaseStream.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../CoreAudio/BaseStream.h"
+#include "../CoreAudio/Buffers.h"
 #include "HttpServer.h"
 
 namespace audio_tools

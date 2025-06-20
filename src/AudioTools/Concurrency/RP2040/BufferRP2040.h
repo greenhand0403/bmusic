@@ -4,9 +4,9 @@
 #error "Unsupported architecture"
 #endif
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../../../AudioToolsConfig.h"
+#include "../../CoreAudio/AudioLogger.h"
+#include "../../CoreAudio/Buffers.h"
 
 namespace audio_tools
 {

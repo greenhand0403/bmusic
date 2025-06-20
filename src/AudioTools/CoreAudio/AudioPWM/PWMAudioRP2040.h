@@ -1,7 +1,7 @@
 
 #pragma once
 #if defined(RP2040_HOWER)
-#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioBase.h"
+#include "../../CoreAudio/AudioPWM/PWMAudioBase.h"
 #include "hardware/adc.h"
 #include "hardware/clocks.h"
 #include "hardware/gpio.h"

@@ -1,7 +1,7 @@
 #pragma once
 #include "AudioIO.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/ResampleStream.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../CoreAudio/ResampleStream.h"
 
 namespace audio_tools
 {

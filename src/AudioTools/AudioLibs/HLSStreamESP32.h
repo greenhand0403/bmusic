@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioHttp/URLStreamESP32.h"
+#include "../CoreAudio/AudioHttp/URLStreamESP32.h"
 #include "HLSStream.h"
 
 namespace audio_tools

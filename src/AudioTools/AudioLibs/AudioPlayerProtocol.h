@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioPlayer.h"
+#include "../CoreAudio/AudioPlayer.h"
 
 namespace audio_tools
 {

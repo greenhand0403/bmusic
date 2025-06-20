@@ -1,7 +1,7 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioBasic/Str.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/List.h"
+#include "../CoreAudio/AudioBasic/Str.h"
+#include "../CoreAudio/AudioBasic/Collections/List.h"
 
 #define MAX_FILE_LEN 256
 

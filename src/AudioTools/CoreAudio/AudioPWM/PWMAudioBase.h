@@ -1,13 +1,13 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #ifdef USE_PWM
 
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections.h"
-#include "src/AudioTools.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
+#include "../../CoreAudio/AudioBasic/Collections.h"
+#include "../../../AudioTools.h"
+#include "../../CoreAudio/AudioLogger.h"
+#include "../../CoreAudio/AudioOutput.h"
+#include "../../CoreAudio/AudioTypes.h"
 
 #define READ_ERROR_MSG "Could not read full data"
 

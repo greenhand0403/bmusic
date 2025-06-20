@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/AudioLibs/AudioFaustDSP.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "AudioFaustDSP.h"
 
 namespace audio_tools
 {

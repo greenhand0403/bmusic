@@ -1,9 +1,9 @@
 
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
-#include "src/AudioTools/CoreAudio/AudioMetaData/MimeDetector.h"
+#include "AudioCodecsBase.h"
+#include "../CoreAudio/AudioBasic/StrView.h"
+#include "../CoreAudio/AudioMetaData/MimeDetector.h"
 
 namespace audio_tools
 {

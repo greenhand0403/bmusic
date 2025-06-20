@@ -4,17 +4,17 @@
  * @ingroup tools
  * @brief Platform independent timer API
  */
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #if defined(USE_TIMER)
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerAVR.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerBase.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerESP32.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerESP8266.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerMBED.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerRP2040.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerRenesas.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerSTM32.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerAVR.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerBase.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerESP32.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerESP8266.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerMBED.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerRP2040.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerRenesas.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerSTM32.h"
+#include "../../CoreAudio/AudioLogger.h"
 
 namespace audio_tools
 {

@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
+#include "../../../AudioToolsConfig.h"
+#include "../../CoreAudio/AudioTypes.h"
 
 #ifndef PIN_ANALOG_START
 #define PIN_ANALOG_START -1
@@ -14,7 +14,7 @@
 #define ANALOG_MAX_OUT_CHANNELS 10
 #endif
 
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
+#include "../../CoreAudio/AudioTypes.h"
 
 namespace audio_tools
 {

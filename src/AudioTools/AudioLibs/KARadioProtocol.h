@@ -2,9 +2,9 @@
 
 #include <optional>
 
-#include "src/AudioTools/CoreAudio/AudioBasic/Str.h"
-#include "src/AudioTools/CoreAudio/AudioPlayer.h"
-#include "src/AudioTools/Disk/AudioSource.h"
+#include "../CoreAudio/AudioBasic/Str.h"
+#include "../CoreAudio/AudioPlayer.h"
+#include "../Disk/AudioSource.h"
 #include "AudioPlayerProtocol.h"
 
 #define KA_VERSION "Release: 2.4, Revision: R0"

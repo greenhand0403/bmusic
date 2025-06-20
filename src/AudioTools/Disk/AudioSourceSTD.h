@@ -1,9 +1,9 @@
 #pragma once
 
-#include "src/AudioLogger.h"
-#include "src/AudioTools/Disk/AudioSource.h"
-#include "src/AudioTools/AudioLibs/Desktop/File.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
+#include "../../../AudioLogger.h"
+#include "AudioSource.h"
+#include "../AudioLibs/Desktop/File.h"
+#include "../CoreAudio/AudioBasic/StrView.h"
 #include <filesystem>
 
 namespace audio_tools

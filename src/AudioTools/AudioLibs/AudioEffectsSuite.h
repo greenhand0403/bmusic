@@ -20,8 +20,8 @@
 #include <cmath>
 #include <cstdint>
 #include <iostream>
-#include "src/AudioTools/CoreAudio/AudioEffects/AudioEffect.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioEffects/AudioEffect.h"
+#include "../CoreAudio/AudioStreams.h"
 
 #ifndef PI
 #define PI 3.141592653589793f

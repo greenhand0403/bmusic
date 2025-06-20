@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/Allocator.h"
-#include "src/AudioToolsConfig.h"
+#include "../../CoreAudio/AudioBasic/Collections/Allocator.h"
+#include "../../../AudioToolsConfig.h"
 
 #ifdef ESP32
 #include <freertos/queue.h>

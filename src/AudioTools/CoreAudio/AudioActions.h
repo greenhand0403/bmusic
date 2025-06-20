@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/Vector.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
+#include "../CoreAudio/AudioBasic/Collections/Vector.h"
+#include "../CoreAudio/AudioLogger.h"
 
 #ifndef TOUCH_LIMIT
 #define TOUCH_LIMIT 20

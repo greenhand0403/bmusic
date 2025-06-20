@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #if defined(USE_AUDIO_SERVER) && (defined(USE_ETHERNET) || defined(USE_WIFI))
 
 #ifdef USE_WIFI
@@ -15,8 +15,8 @@
 #include <Ethernet.h>
 #endif
 
-#include "src/AudioTools/AudioCodecs/CodecWAV.h"
-#include "src/AudioTools.h"
+#include "../../AudioCodecs/CodecWAV.h"
+#include "../../../AudioTools.h"
 
 namespace audio_tools
 {

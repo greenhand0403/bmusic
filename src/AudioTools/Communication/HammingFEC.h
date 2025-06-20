@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/BaseStream.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/BaseStream.h"
 
 #include <stdio.h>
 #include <stdlib.h>

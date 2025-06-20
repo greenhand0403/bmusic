@@ -1,8 +1,8 @@
 #pragma once
 
 #include "AudioStreamer.h"
-#include "src/AudioTools/CoreAudio/AudioPlayer.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioPlayer.h"
+#include "../CoreAudio/AudioStreams.h"
 #include "IAudioSource.h"
 #include "RTSPServer.h"
 

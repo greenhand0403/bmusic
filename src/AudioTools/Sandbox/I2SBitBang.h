@@ -1,11 +1,11 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #ifndef USE_I2S
 #define USE_I2S
 #define CREATE_I2S
 #endif
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SConfig.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioI2S/I2SConfig.h"
 #include "SPI.h"
 
 namespace audio_tools

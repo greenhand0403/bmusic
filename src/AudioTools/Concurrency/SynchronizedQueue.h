@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/List.h"
+#include "../CoreAudio/AudioBasic/Collections/List.h"
 
 namespace audio_tools
 {

@@ -1,9 +1,9 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Float16.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/AudioBasic/Collections.h"
+#include "../CoreAudio/AudioBasic/Float16.h"
+#include "../CoreAudio/AudioBasic/StrView.h"
 
 #ifndef FAUSTFLOAT
 #define FAUSTFLOAT float

@@ -1,7 +1,7 @@
 #pragma once
 #include <string.h>
 
-#include "src/AudioTools/Disk/VFS.h"
+#include "VFS.h"
 #include "driver/sdmmc_host.h"
 #include "esp_vfs_fat.h"
 #include "sd_protocol_types.h"

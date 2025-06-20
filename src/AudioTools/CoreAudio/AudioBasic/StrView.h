@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
+#include "../../CoreAudio/AudioLogger.h"
 
 /**
  * @defgroup string Strings

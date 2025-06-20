@@ -1,11 +1,11 @@
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "AudioCodecsBase.h"
 
 namespace audio_tools
 {
 
-#include "src/AudioTools/AudioCodecs/AudioEncoded.h"
+#include "AudioEncoded.h"
 #include "stdlib.h"
 #include "tsdemux.h"
 

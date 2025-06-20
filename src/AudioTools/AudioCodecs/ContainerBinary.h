@@ -16,8 +16,8 @@
 #pragma once
 #include <string.h>
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
+#include "AudioCodecsBase.h"
+#include "../CoreAudio/AudioBasic/StrView.h"
 
 namespace audio_tools
 {

@@ -1,8 +1,8 @@
 #pragma once
-#include "src/AudioTools/AudioLibs/Desktop/NoArduino.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/AudioCodecs/CodecWAV.h"
+#include "../../AudioLibs/Desktop/NoArduino.h"
+#include "../../CoreAudio/AudioStreams.h"
+#include "../../CoreAudio/AudioOutput.h"
+#include "../../AudioCodecs/CodecWAV.h"
 #include <string.h>
 #include <iostream>
 #include <fstream>

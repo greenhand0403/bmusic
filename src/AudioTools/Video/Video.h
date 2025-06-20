@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../CoreAudio/AudioOutput.h"
+#include "../CoreAudio/Buffers.h"
 #include "stdint.h"
 
 /**

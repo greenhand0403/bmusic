@@ -1,7 +1,7 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioHttp/AbstractURLStream.h"
-#include "src/AudioTools/CoreAudio/AudioMetaData/MetaDataICY.h"
-#include "src/AudioToolsConfig.h"
+#include "../../CoreAudio/AudioHttp/AbstractURLStream.h"
+#include "../../CoreAudio/AudioMetaData/MetaDataICY.h"
+#include "../../../AudioToolsConfig.h"
 
 namespace audio_tools
 {

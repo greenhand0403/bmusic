@@ -1,10 +1,10 @@
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
-#include "src/AudioTools/AudioCodecs/CodecAACHelix.h"
-#include "src/AudioTools/AudioCodecs/CodecMP3Helix.h"
-#include "src/AudioTools/AudioCodecs/CodecWAV.h"
-#include "src/AudioTools/AudioCodecs/MultiDecoder.h"
+#include "AudioCodecsBase.h"
+#include "CodecAACHelix.h"
+#include "CodecMP3Helix.h"
+#include "CodecWAV.h"
+#include "MultiDecoder.h"
 
 namespace audio_tools
 {

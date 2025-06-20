@@ -1,9 +1,9 @@
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
-#include "src/AudioTools/AudioCodecs/AudioFormat.h"
-#include "src/AudioTools/AudioCodecs/AudioEncoded.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
+#include "AudioCodecsBase.h"
+#include "AudioFormat.h"
+#include "AudioEncoded.h"
+#include "../CoreAudio/AudioBasic/StrView.h"
 
 #define READ_BUFFER_SIZE 512
 #define MAX_WAV_HEADER_LEN 200

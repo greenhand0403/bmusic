@@ -1,9 +1,9 @@
 #pragma once
 #include "AudioParameters.h"
 #include "PitchShift.h"
-#include "src/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
+#include "../../../AudioLogger.h"
+#include "../../CoreAudio/AudioTypes.h"
+#include "../../CoreAudio/AudioOutput.h"
 #include <stdint.h>
 
 namespace audio_tools
@@ -496,7 +496,7 @@ namespace audio_tools
   };
 
   /**
-   * @brief Compressor inspired by https://github.com/YetAnotherElectronicsChannel/STM32_DSP_COMPRESSOR/blob/master/code/Src/main.c
+   * @brief Compressor inspired by https://github.com/YetAnotherElectronicsChannel/STM32_DSP_COMPRESSOR/blob/master/code/main.c
    * @author Phil Schatzmann
    * @ingroup effects
    * @copyright GPLv3

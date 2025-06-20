@@ -3,10 +3,10 @@
 #include <limits.h> // for INT_MIN and INT_MAX
 
 #include "AnalogConfigStd.h"
-#include "src/AudioTools/CoreAudio/AudioAnalog/AnalogDriverBase.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimer.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../../CoreAudio/AudioAnalog/AnalogDriverBase.h"
+#include "../../CoreAudio/AudioTimer/AudioTimer.h"
+#include "../../CoreAudio/AudioStreams.h"
+#include "../../CoreAudio/Buffers.h"
 
 namespace audio_tools
 {

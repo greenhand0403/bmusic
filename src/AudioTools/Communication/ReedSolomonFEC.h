@@ -1,7 +1,7 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/BaseStream.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/BaseStream.h"
 #include "FEC/ReedSolomon/rs.hpp"
 
 namespace audio_tools

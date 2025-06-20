@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../CoreAudio/Buffers.h"
 #include "LoRa.h" // https://github.com/sandeepmistry/arduino-LoRa
 
 // define the default pins used by the transceiver module

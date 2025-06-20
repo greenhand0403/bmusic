@@ -1,8 +1,8 @@
 #pragma once
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
-#include "src/AudioTools/AudioCodecs/CodecAACHelix.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Net.h"
-#include "src/AudioLogger.h"
+#include "AudioCodecsBase.h"
+#include "CodecAACHelix.h"
+#include "../CoreAudio/AudioBasic/Net.h"
+#include "../../AudioLogger.h"
 
 namespace audio_tools
 {

@@ -3,7 +3,7 @@
 #include <sys/stat.h>
 #include <sys/unistd.h>
 
-#include "src/AudioTools/Disk/VFS.h"
+#include "VFS.h"
 #include "esp_err.h"
 #include "esp_littlefs.h"
 #include "esp_system.h"

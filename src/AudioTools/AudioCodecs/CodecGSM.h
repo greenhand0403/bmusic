@@ -8,7 +8,7 @@
 
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "AudioCodecsBase.h"
 #include "gsm.h"
 
 namespace audio_tools

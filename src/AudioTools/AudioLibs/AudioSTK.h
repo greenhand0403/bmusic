@@ -1,8 +1,8 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioEffects/AudioEffect.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/AudioEffects/AudioEffect.h"
+#include "../CoreAudio/AudioStreams.h"
 
 #ifdef ESP32
 #include "freertos/FreeRTOS.h"

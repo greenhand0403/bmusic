@@ -1,10 +1,10 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections.h"
-#include "src/AudioTools/CoreAudio/AudioActions.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../../CoreAudio/AudioLogger.h"
+#include "../../CoreAudio/AudioTypes.h"
+#include "../../CoreAudio/AudioBasic/Collections.h"
+#include "../../CoreAudio/AudioActions.h"
+#include "../../CoreAudio/AudioStreams.h"
 #include "SoundGenerator.h"
 #include "AudioEffects.h"
 #ifdef USE_MIDI

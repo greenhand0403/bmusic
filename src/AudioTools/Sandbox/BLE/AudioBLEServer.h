@@ -3,7 +3,7 @@
 #include "AudioBLEStream.h"
 #include "ConstantsArduino.h"
 #include <ArduinoBLE.h>
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
+#include "../CoreAudio/AudioBasic/StrView.h"
 
 namespace audio_tools
 {

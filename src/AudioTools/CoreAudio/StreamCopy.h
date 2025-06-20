@@ -1,12 +1,12 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
-#include "src/AudioTools/CoreAudio/BaseConverter.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/AudioMetaData/MimeDetector.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/AudioTypes.h"
+#include "../CoreAudio/Buffers.h"
+#include "../CoreAudio/BaseConverter.h"
+#include "../CoreAudio/AudioLogger.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioMetaData/MimeDetector.h"
 
 #define NOT_ENOUGH_MEMORY_MSG "Could not allocate enough memory: %d bytes"
 

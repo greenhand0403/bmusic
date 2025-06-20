@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #include "QueueRTOS.h"
 
 namespace audio_tools

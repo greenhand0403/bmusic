@@ -1,7 +1,7 @@
 #pragma once
 
 // #include "Stream.h"
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "AudioCodecsBase.h"
 #include "faad.h"
 
 #ifndef FAAD_INPUT_BUFFER_SIZE

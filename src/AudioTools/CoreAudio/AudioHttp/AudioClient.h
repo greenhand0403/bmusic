@@ -3,5 +3,5 @@
 #include "Client.h"
 #else
 // e.g. IDF does not know about the Arduino Client
-#include "src/AudioTools/AudioLibs/Desktop/NoArduino.h"
+#include "../../AudioLibs/Desktop/NoArduino.h"
 #endif

@@ -1,11 +1,11 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #if defined(ESP32) && defined(USE_I2S) &&                 \
         ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(5, 0, 0) || \
     defined(DOXYGEN)
 
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SConfig.h"
+#include "../../CoreAudio/AudioI2S/I2SConfig.h"
 #include "driver/i2s.h"
 #include "esp_system.h"
 

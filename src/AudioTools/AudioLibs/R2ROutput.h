@@ -1,11 +1,11 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimer.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/Vector.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/AudioTimer/AudioTimer.h"
+#include "../CoreAudio/AudioLogger.h"
+#include "../CoreAudio/AudioOutput.h"
+#include "../CoreAudio/Buffers.h"
+#include "../CoreAudio/AudioBasic/Collections/Vector.h"
 namespace audio_tools
 {
 

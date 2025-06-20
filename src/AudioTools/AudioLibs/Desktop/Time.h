@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioTools/AudioLibs/Desktop/NoArduino.h"
+#include "NoArduino.h"
 #include <iostream>
 #include <thread>
 

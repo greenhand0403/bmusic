@@ -1,21 +1,21 @@
 
 
 #pragma once
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 
 #if defined(USE_I2S)
 
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SConfig.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SESP32.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SESP32V1.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SESP8266.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SNanoSenseBLE.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SRP2040-MBED.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SRP2040.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SSAMD.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SSTM32.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
+#include "../../CoreAudio/AudioI2S/I2SConfig.h"
+#include "../../CoreAudio/AudioI2S/I2SESP32.h"
+#include "../../CoreAudio/AudioI2S/I2SESP32V1.h"
+#include "../../CoreAudio/AudioI2S/I2SESP8266.h"
+#include "../../CoreAudio/AudioI2S/I2SNanoSenseBLE.h"
+#include "../../CoreAudio/AudioI2S/I2SRP2040-MBED.h"
+#include "../../CoreAudio/AudioI2S/I2SRP2040.h"
+#include "../../CoreAudio/AudioI2S/I2SSAMD.h"
+#include "../../CoreAudio/AudioI2S/I2SSTM32.h"
+#include "../../CoreAudio/AudioStreams.h"
+#include "../../CoreAudio/AudioTypes.h"
 
 #if defined(IS_I2S_IMPLEMENTED)
 

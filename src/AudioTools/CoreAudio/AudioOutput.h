@@ -1,8 +1,8 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioTools/CoreAudio/BaseConverter.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/AudioTypes.h"
+#include "../CoreAudio/BaseConverter.h"
+#include "../CoreAudio/Buffers.h"
 
 namespace audio_tools
 {

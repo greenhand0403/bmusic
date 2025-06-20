@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioOutput.h"
+#include "../CoreAudio/AudioStreams.h"
 
 #ifndef MAX_ZERO_READ_COUNT
 #define MAX_ZERO_READ_COUNT 3

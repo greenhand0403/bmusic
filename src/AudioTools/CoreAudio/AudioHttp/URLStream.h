@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #ifdef USE_URL_ARDUINO
 
 #if defined(ESP32)
@@ -10,11 +10,11 @@
 #include <esp_wifi.h>
 #endif
 
-#include "src/AudioTools/CoreAudio/AudioBasic/Str.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/AbstractURLStream.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/HttpRequest.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/ICYStreamT.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/URLStreamBufferedT.h"
+#include "../../CoreAudio/AudioBasic/Str.h"
+#include "../../CoreAudio/AudioHttp/AbstractURLStream.h"
+#include "../../CoreAudio/AudioHttp/HttpRequest.h"
+#include "../../CoreAudio/AudioHttp/ICYStreamT.h"
+#include "../../CoreAudio/AudioHttp/URLStreamBufferedT.h"
 
 namespace audio_tools
 {

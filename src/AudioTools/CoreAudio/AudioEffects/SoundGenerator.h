@@ -2,10 +2,10 @@
 
 #include <math.h>
 
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../../CoreAudio/AudioBasic/Collections.h"
+#include "../../CoreAudio/AudioLogger.h"
+#include "../../CoreAudio/AudioTypes.h"
+#include "../../CoreAudio/Buffers.h"
 
 /**
  * @defgroup generator Generators

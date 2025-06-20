@@ -1,7 +1,7 @@
 
 #pragma once
 #ifdef ESP32
-#include "src/AudioTools/CoreAudio/AudioPWM/PWMAudioBase.h"
+#include "../../CoreAudio/AudioPWM/PWMAudioBase.h"
 
 namespace audio_tools
 {

@@ -1,9 +1,9 @@
 #pragma once
 
-#include "src/AudioTools.h"
+#include "../../AudioTools.h"
 #include "AudioKitHAL.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SConfig.h"
-#include "src/AudioTools/CoreAudio/AudioActions.h"
+#include "../CoreAudio/AudioI2S/I2SConfig.h"
+#include "../CoreAudio/AudioActions.h"
 
 #ifndef AUDIOKIT_V1
 #error Upgrade the AudioKit library

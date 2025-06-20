@@ -1,11 +1,11 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #include "HttpChunkReader.h"
 #include "HttpHeader.h"
 #include "HttpTypes.h"
 #include "Url.h"
-#include "src/AudioLogger.h"
+#include "../../../AudioLogger.h"
 
 #define CHUNK_SIZE 1024
 

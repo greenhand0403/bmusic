@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Video/Video.h"
+#include "Video.h"
 #include <opencv2/core/core.hpp>
 #include <opencv2/highgui/highgui.hpp>
 

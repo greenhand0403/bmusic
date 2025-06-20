@@ -1,7 +1,7 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SStream.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioI2S/I2SStream.h"
 #include "mtb_wm8960.h" // https://github.com/pschatzmann/arduino-wm8960
 
 namespace audio_tools

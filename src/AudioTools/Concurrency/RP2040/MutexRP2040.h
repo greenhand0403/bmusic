@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioLogger.h"
-#include "src/AudioTools/Concurrency/Mutex.h"
+#include "../../../AudioLogger.h"
+#include "../../Concurrency/Mutex.h"
 
 namespace audio_tools
 {

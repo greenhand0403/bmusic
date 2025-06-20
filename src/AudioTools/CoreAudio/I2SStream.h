@@ -1,3 +1,3 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SStream.h"
+#include "../CoreAudio/AudioI2S/I2SStream.h"

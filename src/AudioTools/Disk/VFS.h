@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioBasic/Str.h"
+#include "../CoreAudio/AudioBasic/Str.h"
 #include "VFSFile.h"
 
 namespace audio_tools

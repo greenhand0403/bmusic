@@ -1,4 +1,4 @@
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #include "Stream.h"
 
 #define DELAY(j)                         \

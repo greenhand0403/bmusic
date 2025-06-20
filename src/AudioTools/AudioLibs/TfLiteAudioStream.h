@@ -7,9 +7,9 @@
 #include <TensorFlowLite.h>
 #include <cmath>
 #include <cstdint>
-#include "src/AudioTools/CoreAudio/BaseStream.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../CoreAudio/BaseStream.h"
+#include "../CoreAudio/AudioOutput.h"
+#include "../CoreAudio/Buffers.h"
 #include "tensorflow/lite/c/common.h"
 #include "tensorflow/lite/experimental/microfrontend/lib/frontend.h"
 #include "tensorflow/lite/experimental/microfrontend/lib/frontend_util.h"

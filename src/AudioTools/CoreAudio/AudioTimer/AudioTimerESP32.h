@@ -3,7 +3,7 @@
 #if defined(ESP32) && defined(ARDUINO)
 #include <esp_task_wdt.h>
 
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerBase.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerBase.h"
 
 namespace audio_tools
 {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "AudioCodecsBase.h"
 #ifndef HELIX_PRINT
 #define HELIX_PRINT
 #endif

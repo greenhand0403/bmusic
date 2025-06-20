@@ -6,9 +6,9 @@
 #define MTS_WRITE_BUFFER_SIZE 2000
 #endif
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioToolsConfig.h"
+#include "AudioCodecsBase.h"
+#include "../CoreAudio/AudioTypes.h"
+#include "../../AudioToolsConfig.h"
 #include "stdlib.h"
 
 namespace audio_tools

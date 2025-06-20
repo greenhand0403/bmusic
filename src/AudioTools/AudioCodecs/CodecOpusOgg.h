@@ -1,7 +1,7 @@
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/CodecOpus.h"
-#include "src/AudioTools/AudioCodecs/ContainerOgg.h"
+#include "CodecOpus.h"
+#include "ContainerOgg.h"
 
 namespace audio_tools
 {

@@ -1,5 +1,5 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../CoreAudio/Buffers.h"
 #include "LockGuard.h"
 #include "Mutex.h"
 #include "Stream.h"

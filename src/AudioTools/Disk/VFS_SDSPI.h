@@ -1,7 +1,7 @@
 #pragma once
 #include <string.h>
 
-#include "src/AudioTools/Disk/VFS.h"
+#include "VFS.h"
 #include "esp_vfs_fat.h"
 #include "sdmmc_cmd.h"
 #ifdef SOC_SDMMC_IO_POWER_EXTERNAL

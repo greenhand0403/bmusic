@@ -1,8 +1,8 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Str.h"
-#include "src/AudioToolsConfig.h"
+#include "../../CoreAudio/AudioBasic/Collections.h"
+#include "../../CoreAudio/AudioBasic/Str.h"
+#include "../../../AudioToolsConfig.h"
 #include "AudioClient.h" // for Client
 #include "HttpLineReader.h"
 #include "HttpTypes.h"

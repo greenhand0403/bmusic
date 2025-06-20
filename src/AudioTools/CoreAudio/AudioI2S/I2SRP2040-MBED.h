@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SConfig.h"
+#include "../../CoreAudio/AudioI2S/I2SConfig.h"
 #if defined(RP2040_MBED)
 #include "RP2040-I2S.h"
 

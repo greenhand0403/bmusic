@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
+#include "../../../AudioToolsConfig.h"
+#include "../../CoreAudio/AudioTypes.h"
 
 #ifndef PIN_I2S_MCK
 #define PIN_I2S_MCK -1

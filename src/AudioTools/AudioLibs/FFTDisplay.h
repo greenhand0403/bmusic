@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioTools/AudioLibs/AudioFFT.h"
-#include "src/AudioTools/Concurrency/LockGuard.h"
+#include "AudioFFT.h"
+#include "../Concurrency/LockGuard.h"
 
 namespace audio_tools
 {

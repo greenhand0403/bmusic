@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../AudioToolsConfig.h"
 
 namespace audio_tools
 {

@@ -1,9 +1,9 @@
 #pragma once
 #include <SPI.h>
 #include <SD.h>
-#include "src/AudioLogger.h"
-#include "src/AudioTools/Disk/AudioSource.h"
-#include "src/AudioTools/Disk/SDIndex.h"
+#include "AudioLogger.h"
+#include "AudioSource.h"
+#include "SDIndex.h"
 
 namespace audio_tools
 {

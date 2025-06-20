@@ -1,7 +1,7 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/BaseStream.h"
-#include "src/AudioTools/CoreAudio/AudioMetaData/AbstractMetaData.h" // for MetaDataType
+#include "../../CoreAudio/BaseStream.h"
+#include "../../CoreAudio/AudioMetaData/AbstractMetaData.h" // for MetaDataType
 #include "HttpTypes.h"
 #include "HttpRequest.h"
 #include "AudioClient.h"

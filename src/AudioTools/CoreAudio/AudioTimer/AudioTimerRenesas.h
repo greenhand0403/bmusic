@@ -1,7 +1,7 @@
 #pragma once
 
 #if defined(ARDUINO_ARCH_RENESAS)
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimerBase.h"
+#include "../../CoreAudio/AudioTimer/AudioTimerBase.h"
 #include "FspTimer.h"
 #include "IRQManager.h"
 

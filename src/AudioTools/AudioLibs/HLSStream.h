@@ -1,9 +1,9 @@
 #pragma once
-#include "src/AudioTools/AudioCodecs/AudioEncoded.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Str.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/URLStream.h"
-#include "src/AudioTools/CoreAudio/StreamCopy.h"
-#include "src/AudioToolsConfig.h"
+#include "../AudioCodecs/AudioEncoded.h"
+#include "../CoreAudio/AudioBasic/Str.h"
+#include "../CoreAudio/AudioHttp/URLStream.h"
+#include "../CoreAudio/StreamCopy.h"
+#include "../../AudioToolsConfig.h"
 
 #define MAX_HLS_LINE 512
 #define START_URLS_LIMIT 4

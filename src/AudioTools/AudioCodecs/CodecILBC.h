@@ -10,7 +10,7 @@
  */
 #pragma once
 
-#include "src/AudioTools/AudioCodecs/AudioCodecsBase.h"
+#include "AudioCodecsBase.h"
 #include "iLBC.h"
 
 namespace audio_tools

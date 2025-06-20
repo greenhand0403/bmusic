@@ -1,13 +1,13 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../AudioToolsConfig.h"
 #ifdef USE_TYPETRAITS
 #include <limits>
 #include <type_traits>
 #endif
 
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/Vector.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
+#include "../CoreAudio/AudioBasic/Collections/Vector.h"
+#include "../CoreAudio/AudioLogger.h"
 
 // fix compile error for ESP32 C3
 #undef HZ

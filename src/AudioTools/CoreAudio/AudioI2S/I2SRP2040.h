@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SConfig.h"
+#include "../../CoreAudio/AudioI2S/I2SConfig.h"
 #if defined(RP2040_HOWER)
 #include <I2S.h>
 

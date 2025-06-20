@@ -1,8 +1,8 @@
 #pragma once
 
-#include "src/AudioTools/AudioLibs/AudioRealFFT.h" // using RealFFT
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/StreamCopy.h"
+#include "AudioRealFFT.h" // using RealFFT
+#include "../CoreAudio/AudioOutput.h"
+#include "../CoreAudio/StreamCopy.h"
 
 namespace audio_tools
 {

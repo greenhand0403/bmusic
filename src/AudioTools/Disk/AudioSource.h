@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioBasic/Str.h"
-#include "src/AudioTools/CoreAudio/AudioMetaData/AbstractMetaData.h"
+#include "../CoreAudio/AudioBasic/Str.h"
+#include "../CoreAudio/AudioMetaData/AbstractMetaData.h"
 
 namespace audio_tools
 {

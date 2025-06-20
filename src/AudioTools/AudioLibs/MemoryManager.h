@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/AudioLogger.h"
+#include "../../AudioLogger.h"
 #ifdef ESP32
 #include "esp_heap_caps.h"
 #endif

@@ -1,6 +1,6 @@
 #pragma once
 #include "Filter.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/Vector.h"
+#include "../../CoreAudio/AudioBasic/Collections/Vector.h"
 
 namespace audio_tools
 {

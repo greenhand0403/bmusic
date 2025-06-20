@@ -1,7 +1,7 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #ifdef USE_TIMER
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
+#include "../../CoreAudio/AudioTypes.h"
 
 /**
  * @defgroup timer Timer

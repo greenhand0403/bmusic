@@ -1,9 +1,9 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/AudioCodecs/CodecWAV.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/AudioOutput.h"
+#include "../AudioCodecs/CodecWAV.h"
+#include "../CoreAudio/AudioBasic/StrView.h"
 #include "HttpServer.h"
 #include "HttpExtensions.h"
 

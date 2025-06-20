@@ -1,9 +1,9 @@
 
 #pragma once
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
-#include "src/AudioTools/AudioCodecs/AudioEncoded.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioOutput.h"
+#include "../CoreAudio/Buffers.h"
+#include "../AudioCodecs/AudioEncoded.h"
 
 namespace audio_tools
 {

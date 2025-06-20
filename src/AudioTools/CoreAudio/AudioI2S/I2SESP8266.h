@@ -3,8 +3,8 @@
 #ifdef ESP8266
 #include <I2S.h>
 
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SConfig.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
+#include "../../CoreAudio/AudioI2S/I2SConfig.h"
+#include "../../CoreAudio/AudioLogger.h"
 
 #define IS_I2S_IMPLEMENTED
 

@@ -1,8 +1,8 @@
 #pragma once
 
-#include "src/AudioTools/AudioLibs/FFT/FFTWindows.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/MusicalNotes.h"
+#include "FFT/FFTWindows.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../CoreAudio/MusicalNotes.h"
 
 /**
  * @defgroup fft FFT

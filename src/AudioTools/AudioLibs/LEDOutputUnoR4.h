@@ -1,6 +1,6 @@
 #pragma once
 #include "Arduino_LED_Matrix.h"
-#include "src/AudioTools/AudioLibs/AudioFFT.h"
+#include "../AudioLibs/AudioFFT.h"
 #include "FFTDisplay.h"
 
 namespace audio_tools

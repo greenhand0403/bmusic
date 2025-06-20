@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/AudioTypes.h"
 #include "maximilian.h"
 #include "libs/maxiClock.h"
 

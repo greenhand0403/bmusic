@@ -1,8 +1,8 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Collections/Allocator.h"
+#include "../../../AudioToolsConfig.h"
+#include "../../CoreAudio/Buffers.h"
+#include "../../CoreAudio/AudioLogger.h"
+#include "../../CoreAudio/AudioBasic/Collections/Allocator.h"
 
 #ifdef ESP32
 #include <freertos/stream_buffer.h>

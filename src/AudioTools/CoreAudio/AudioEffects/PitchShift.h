@@ -4,9 +4,9 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "src/AudioTools/CoreAudio/AudioOutput.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioToolsConfig.h"
+#include "../../CoreAudio/AudioOutput.h"
+#include "../../CoreAudio/AudioTypes.h"
+#include "../../../AudioToolsConfig.h"
 
 namespace audio_tools
 {

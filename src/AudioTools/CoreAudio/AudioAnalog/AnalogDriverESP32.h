@@ -1,14 +1,14 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #if defined(ESP32) && defined(USE_ANALOG) && ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(5, 0, 0) || defined(DOXYGEN)
-#include "src/AudioTools/CoreAudio/AudioAnalog/AnalogDriverBase.h"
+#include "../../CoreAudio/AudioAnalog/AnalogDriverBase.h"
 #include "driver/i2s.h"
 #include "driver/adc.h"
 #include "soc/dac_channel.h"
 #include "soc/adc_channel.h"
 #include "soc/rtc.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
+#include "../../CoreAudio/AudioStreams.h"
 
 namespace audio_tools
 {

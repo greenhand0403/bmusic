@@ -1,9 +1,9 @@
 
 
 #pragma once
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #include "AudioSource.h"
-#include "src/AudioTools/CoreAudio/AudioHttp/AbstractURLStream.h"
+#include "../CoreAudio/AudioHttp/AbstractURLStream.h"
 
 namespace audio_tools
 {

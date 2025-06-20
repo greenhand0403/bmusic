@@ -4,4 +4,4 @@
  * @ingroup main
  * @brief Multicore support
  */
-#include "src/AudioTools/Concurrency/RTOS.h"
+#include "../Concurrency/RTOS.h"

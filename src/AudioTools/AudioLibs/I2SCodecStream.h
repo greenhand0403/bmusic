@@ -1,7 +1,7 @@
 #pragma once
 #include "AudioBoard.h" // install audio-driver library
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SStream.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/AudioI2S/I2SStream.h"
 
 // #pragma GCC diagnostic ignored "-Wclass-memaccess"
 

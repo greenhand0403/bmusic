@@ -1,14 +1,14 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
+#include "../../../AudioToolsConfig.h"
 #if defined(USE_ANALOG_ARDUINO) || defined(DOXYGEN)
 
 #include <limits.h> // for INT_MIN and INT_MAX
-#include "src/AudioTools/CoreAudio/AudioAnalog/AnalogAudioArduino.h"
-#include "src/AudioTools/CoreAudio/AudioTimer/AudioTimer.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/AudioTypes.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../../CoreAudio/AudioAnalog/AnalogAudioArduino.h"
+#include "../../CoreAudio/AudioTimer/AudioTimer.h"
+#include "../../CoreAudio/AudioStreams.h"
+#include "../../CoreAudio/AudioTypes.h"
+#include "../../CoreAudio/Buffers.h"
 
 namespace audio_tools
 {

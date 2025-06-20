@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioTools/AudioCodecs/CodecADTS.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
+#include "CodecADTS.h"
+#include "../CoreAudio/AudioBasic/StrView.h"
 
 namespace audio_tools
 {

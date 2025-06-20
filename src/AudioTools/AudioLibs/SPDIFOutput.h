@@ -17,11 +17,11 @@
 
 #pragma once
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/CoreAudio/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SConfig.h"
-#include "src/AudioTools/CoreAudio/AudioI2S/I2SStream.h"
+#include "../../AudioToolsConfig.h"
+#include "../CoreAudio/AudioLogger.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../CoreAudio/AudioI2S/I2SConfig.h"
+#include "../CoreAudio/AudioI2S/I2SStream.h"
 
 // Default Data Pin
 #ifndef SPDIF_DATA_PIN

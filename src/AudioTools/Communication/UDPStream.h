@@ -4,8 +4,8 @@
 #if defined(ESP32)
 #include <esp_wifi.h>
 #endif
-#include "src/AudioTools/CoreAudio/BaseStream.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../CoreAudio/BaseStream.h"
+#include "../CoreAudio/Buffers.h"
 
 namespace audio_tools
 {

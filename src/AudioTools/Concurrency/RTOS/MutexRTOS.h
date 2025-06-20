@@ -1,6 +1,6 @@
 #pragma once
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/Concurrency/Mutex.h"
+#include "../../../AudioToolsConfig.h"
+#include "../../Concurrency/Mutex.h"
 
 #ifdef ESP32
 #include "freertos/FreeRTOS.h"

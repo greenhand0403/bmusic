@@ -1,6 +1,6 @@
 #pragma once
 
-#include "src/AudioTools/CoreAudio/AudioIO.h"
+#include "../CoreAudio/AudioIO.h"
 
 #if USE_PRINT_FLUSH
 #define PRINT_FLUSH_OVERRIDE override

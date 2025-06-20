@@ -2,11 +2,11 @@
 
 #include <filesystem>
 
-#include "src/AudioLogger.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/StrView.h"
-#include "src/AudioTools/Disk/AudioSource.h"
-#include "src/AudioTools/Disk/VFS.h"
-#include "src/AudioTools/Disk/VFSFile.h"
+#include "../../../AudioLogger.h"
+#include "../CoreAudio/AudioBasic/StrView.h"
+#include "AudioSource.h"
+#include "VFS.h"
+#include "VFSFile.h"
 
 namespace audio_tools
 {

@@ -1,5 +1,5 @@
-#include "src/AudioTools/CoreAudio/AudioStreams.h"
-#include "src/AudioTools/CoreAudio/Buffers.h"
+#include "../CoreAudio/AudioStreams.h"
+#include "../CoreAudio/Buffers.h"
 
 namespace audio_tools
 {

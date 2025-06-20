@@ -1,8 +1,8 @@
 #pragma once
 
-#include "src/AudioLogger.h"
-#include "src/AudioTools/Disk/AudioSource.h"
-#include "src/AudioTools/CoreAudio/AudioBasic/Str.h"
+#include "../../../AudioLogger.h"
+#include "AudioSource.h"
+#include "../CoreAudio/AudioBasic/Str.h"
 #include <SPI.h>
 #include <SdFat.h>
 namespace audio_tools

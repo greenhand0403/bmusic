@@ -1,8 +1,8 @@
 #pragma once
 
-#include "src/AudioToolsConfig.h"
-#include "src/AudioTools/AudioLibs/I2SCodecStream.h"
-#include "src/AudioTools/CoreAudio/AudioActions.h"
+#include "../../AudioToolsConfig.h"
+#include "I2SCodecStream.h"
+#include "../CoreAudio/AudioActions.h"
 
 namespace audio_tools
 {
