@@ -3,7 +3,7 @@
 #include "../../../AudioToolsConfig.h"
 #include "../../CoreAudio/AudioTypes.h"
 #include "../../CoreAudio/AudioStreams.h"
-#include "../../CoreAudio/AudioHttp/HttpRequest.h"
+// #include "../../CoreAudio/AudioHttp/HttpRequest.h"
 #include "../../CoreAudio/AudioMetaData/MetaDataFilter.h"
 #include "MetaDataICY.h"
 #include "MetaDataID3.h"

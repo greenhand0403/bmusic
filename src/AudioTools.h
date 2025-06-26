@@ -67,7 +67,7 @@
 #if AUDIO_INCLUDE_CORE
 
 #ifdef USE_CONCURRENCY
-#include "AudioTools/AudioLibs/Concurrency.h"
+// #include "AudioTools/AudioLibs/Concurrency.h"
 #endif
 
 #include "AudioTools/CoreAudio.h"

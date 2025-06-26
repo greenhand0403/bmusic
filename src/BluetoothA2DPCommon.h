@@ -1,3 +1,17 @@
+#ifndef AUTOCONNECT_TRY_NUM
+#define AUTOCONNECT_TRY_NUM 5
+#endif
+#ifndef A2DP_I2S_MAX_WRITE_SIZE
+#define A2DP_I2S_MAX_WRITE_SIZE 2048
+#endif
+
+#ifndef A2DP_I2S_MAX_WRITE_DELAY_MS
+#define A2DP_I2S_MAX_WRITE_DELAY_MS 10
+#endif
+#ifndef A2DP_DISCONNECT_LIMIT
+#define A2DP_DISCONNECT_LIMIT 2
+#endif
+
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
