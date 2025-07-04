@@ -7,40 +7,71 @@ bool closeAMP = true;
 #define BTN_A_PIN 36
 #define AMP_PIN 14
 static int lastVol = -1;
-float gain = 0.1;
+#define NOISE_CALIBRATION_FRAMES 200
+#define NOISE_THRESHOLD 100 // 调整此值决定“多小算噪声”
+#define GAIN 0.3f           // 你设置的音量系数
+
+// 静音噪声模型（由平均帧噪声构成）
+static int16_t noise_profile[512] = {0};
+static bool noise_profile_ready = false;
+static int noise_profile_frames = 0;
+
 void my_audio_callback(const uint8_t *data, uint32_t len)
 {
-     // 输入是 int16_t PCM 数据（立体声）
      static int16_t buffer[512];
      int samples = len / sizeof(int16_t);
      if (samples > 512)
           samples = 512;
 
      const int16_t *pcm = (const int16_t *)data;
-     for (int i = 0; i < samples; i++)
+
+     // === Step 1: 噪声建模 ===
+     if (!noise_profile_ready)
      {
-          // buffer[i] = (int16_t)(pcm[i] * 0.2);
-          int16_t raw = pcm[i];
-          float scaled = raw * 0.3;
-
-          if (abs(raw) < 300)
+          for (int i = 0; i < samples; i++)
           {
-               // 低音量+弱信号，认为是背景噪声 -> 压制
-               scaled *= 0.1f;
+               noise_profile[i] += pcm[i] / NOISE_CALIBRATION_FRAMES;
           }
-
-          // clip 防止溢出
-          if (scaled > 32767)
-               scaled = 32767;
-          if (scaled < -32768)
-               scaled = -32768;
-
-          buffer[i] = (int16_t)scaled;
+          noise_profile_frames++;
+          if (noise_profile_frames >= NOISE_CALIBRATION_FRAMES)
+          {
+               noise_profile_ready = true;
+               Serial.println("噪声模型采集完毕");
+          }
+          memset(buffer, 0, samples * sizeof(int16_t));
+          out.write((uint8_t *)buffer, samples * sizeof(int16_t));
+          return;
      }
 
-     // 交给 AnalogAudioStream 播放
+     // === Step 2: 实时降噪 + 门限静音 ===
+     int sum = 0;
+     float prev = 0;
+     for (int i = 0; i < samples; i++)
+     {
+          // int16_t sample = pcm[i] - noise_profile[i]; // 减去背景噪声
+          int16_t sample = 0.2*pcm[i] + 0.8*prev; // 减去背景噪声
+          sample = (int16_t)(sample * GAIN);          // 音量调整
+
+          // 门限静音：小于一定值直接归 0
+          if (abs(sample) < NOISE_THRESHOLD)
+               sample = 0;
+
+          buffer[i] = sample;
+          prev = sample;
+          sum += abs(sample);
+     }
+
+     // === Step 3: 动态“完全静音”判断 ===
+     float avg = sum / (float)samples;
+     if (avg < 25.0f)
+     {
+          memset(buffer, 0, samples * sizeof(int16_t)); // 完全静音
+     }
+
+     // 播放
      out.write((uint8_t *)buffer, samples * sizeof(int16_t));
 }
+
 // 自定义音量控制类
 class MyVolumeControl : public A2DPVolumeControl
 {
