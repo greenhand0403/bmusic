@@ -33,62 +33,21 @@ static void evb_touch_init(void *arg)
 
 // AnalogAudioStream out;
 I2SStream out;
-// VolumeStream volumeControl(out);  // 包装音量控制层
 BluetoothA2DPSink a2dp_sink(out);
-bool closeAMP = true;
+
 #define BTN_A_PIN 36
 #define AMP_PIN 14
 
-void enableAMP(bool open)
-{
-     if (open)
-     {
-          digitalWrite(AMP_PIN, LOW);
-          closeAMP = false;
-     }
-     else
-     {
-          digitalWrite(AMP_PIN, HIGH);
-          // digitalWrite(25, 0);
-          // digitalWrite(26, 0);
-          closeAMP = true;
-     }
-     delay(100);
-}
-
-void lowVolumeMute()
-{
-     esp_a2d_audio_state_t stat = a2dp_sink.get_audio_state();
-     float volume = a2dp_sink.get_volume();
-     if (stat == esp_a2d_audio_state_t::ESP_A2D_AUDIO_STATE_STARTED)
-     {
-          if (closeAMP && volume > 12)
-          {
-               enableAMP(true);
-          }
-          else if (!closeAMP && volume <= 10)
-          {
-               enableAMP(false);
-          }
-     }
-     else
-     {
-          if (!closeAMP)
-          {
-               enableAMP(false);
-          }
-     }
-}
 int cur_pos = 0;
-volatile bool volumeChanged = false;
 int volumeChangedTime = 0;
+
 void setup()
 {
      // Serial.begin(115200);
      pinMode(AMP_PIN, OUTPUT);
      pinMode(BTN_A_PIN, INPUT);
 
-     enableAMP(false);
+     digitalWrite(AMP_PIN, HIGH);
 
      I2SConfig cfg = out.defaultConfig(TX_MODE);
      cfg.pin_bck = 26;  // BCK
@@ -103,29 +62,30 @@ void setup()
 
 void loop()
 {
-     // lowVolumeMute();
-     // if (volumeChanged && millis() - volumeChangedTime > 500)
-     // {
-     //      volumeChanged = false;
-     //      volumeChangedTime = millis();
-     // }
+
 }
 void onTouchSlidePos(int pos)
 {
      if (pos == 0xFF)
           return;
 
+     // 将pos限制在0~100范围，并四舍五入到最近的5的倍数
+     pos = constrain(pos, 0, 100);
+     pos = (pos + 2) / 5 * 5; // 四舍五入到最接近的5的倍数
+
+     // 强制将大于等于90的pos设为100，小于等于10设为0（可选）
      if (pos >= 90)
           pos = 100;
      if (pos <= 10)
           pos = 0;
-     
-     if (abs(pos - cur_pos) > 3)
+
+     // 如果新的pos和旧的cur_pos不同，且时间间隔满足，则设置音量,delay 15us避免频繁调用
+     if (pos != cur_pos && (millis() - volumeChangedTime > 15))
      {
-          if ((volumeChanged == false) && millis() - volumeChangedTime > 500)
-          {
-               volumeChanged = true;
-          }
+          int volume = pos * 127 / 100; // 映射到 0~127
+          a2dp_sink.set_volume(volume);
+          volumeChangedTime = millis();
+          cur_pos = pos;
+          // Serial.printf("滑条位置:%d => 设置音量: %d\n", pos, volume);
      }
-     cur_pos = pos;
 }
